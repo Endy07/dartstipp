@@ -1,6 +1,0 @@
-[     666ms] [LOG] [SnackBlocker] Script initialized on Early Start. @ https://cdn-adm.pbstck.com/extra-scripts/337feb8f/dec9272d/pdc-url-exc-v3.1781281942541.js:11
-[     666ms] [LOG] [SnackBlocker] Evaluating path: /calendar/ | Is target URL? false @ https://cdn-adm.pbstck.com/extra-scripts/337feb8f/dec9272d/pdc-url-exc-v3.1781281942541.js:20
-[     666ms] [LOG] [SnackBlocker] Safe URL. Leaving ads alone. @ https://cdn-adm.pbstck.com/extra-scripts/337feb8f/dec9272d/pdc-url-exc-v3.1781281942541.js:66
-[    1837ms] [INFO] Version  1.44.6 @ https://www.pdc.tv/_nuxt/BZcxRfzh.js:1
-[    1846ms] [INFO] Build Time  Tue 1 Dec 2026, 18:58:43 CET @ https://www.pdc.tv/_nuxt/BZcxRfzh.js:1
-[    1860ms] [ERROR] Hydration completed but contains mismatches. @ https://www.pdc.tv/_nuxt/CRnBn9CF.js:4
