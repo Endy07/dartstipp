@@ -1,0 +1,27 @@
+[     216ms] [LOG] [SnackBlocker] Script initialized on Early Start. @ https://cdn-adm.pbstck.com/extra-scripts/337feb8f/dec9272d/pdc-url-exc-v3.1781281942541.js:11
+[     216ms] [LOG] [SnackBlocker] Evaluating path: /tournaments/paddy-power-world-darts-championship | Is target URL? false @ https://cdn-adm.pbstck.com/extra-scripts/337feb8f/dec9272d/pdc-url-exc-v3.1781281942541.js:20
+[     216ms] [LOG] [SnackBlocker] Safe URL. Leaving ads alone. @ https://cdn-adm.pbstck.com/extra-scripts/337feb8f/dec9272d/pdc-url-exc-v3.1781281942541.js:66
+[     304ms] [INFO] Version  1.44.6 @ https://www.pdc.tv/_nuxt/BZcxRfzh.js:1
+[     305ms] [INFO] Build Time  Tue 1 Dec 2026, 18:58:43 CET @ https://www.pdc.tv/_nuxt/BZcxRfzh.js:1
+[    2437ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://widgets.oddschecker.com/v2/widget?json&host=eyJyZWZlcmVyIjoiaHR0cHM6Ly93d3cucGRjLnR2L3RvdXJuYW1lbnRzL3BhZGR5LXBvd2VyLXdvcmxkLWRhcnRzLWNoYW1waW9uc2hpcCIsInNsb3QiOiJjaG5YQm1PYmJYTDYxM2Rfb24wTlkifQ==:1
+[    2437ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://widgets.oddschecker.com/v2/widget?json&host=eyJyZWZlcmVyIjoiaHR0cHM6Ly93d3cucGRjLnR2L3RvdXJuYW1lbnRzL3BhZGR5LXBvd2VyLXdvcmxkLWRhcnRzLWNoYW1waW9uc2hpcCIsInNsb3QiOiJfZUNTNWhndUk4elAtUG5mX3NTMWsifQ==:1
+[    2437ms] [LOG] Request error: HTTP 404 
+    at Vr (https://b2b-static.oddschecker.com/oc-widgets/assets/widget-kOpvV3eR.js:2:62989)
+    at https://b2b-static.oddschecker.com/oc-widgets/assets/widget-kOpvV3eR.js:2:66452
+    at async ei (https://b2b-static.oddschecker.com/oc-widgets/assets/widget-kOpvV3eR.js:2:65170)
+    at async Br (https://b2b-static.oddschecker.com/oc-widgets/assets/widget-kOpvV3eR.js:2:62846)
+    at async oi (https://b2b-static.oddschecker.com/oc-widgets/assets/widget-kOpvV3eR.js:2:66626)
+    at async C.E (https://b2b-static.oddschecker.com/oc-widgets/oc-connect-widget/index.js:17:2179)
+    at async https://b2b-static.oddschecker.com/oc-widgets/oc-connect-widget/index.js:17:247
+    at async z (https://b2b-static.oddschecker.com/oc-widgets/assets/widget-kOpvV3eR.js:3:13358)
+    at async C.connectedCallback (https://b2b-static.oddschecker.com/oc-widgets/oc-connect-widget/index.js:17:210) @ https://b2b-static.oddschecker.com/oc-widgets/assets/widget-kOpvV3eR.js:2
+[    2437ms] [LOG] Request error: HTTP 404 
+    at Vr (https://b2b-static.oddschecker.com/oc-widgets/assets/widget-kOpvV3eR.js:2:62989)
+    at https://b2b-static.oddschecker.com/oc-widgets/assets/widget-kOpvV3eR.js:2:66452
+    at async ei (https://b2b-static.oddschecker.com/oc-widgets/assets/widget-kOpvV3eR.js:2:65170)
+    at async Br (https://b2b-static.oddschecker.com/oc-widgets/assets/widget-kOpvV3eR.js:2:62846)
+    at async oi (https://b2b-static.oddschecker.com/oc-widgets/assets/widget-kOpvV3eR.js:2:66626)
+    at async C.E (https://b2b-static.oddschecker.com/oc-widgets/oc-connect-widget/index.js:17:2179)
+    at async https://b2b-static.oddschecker.com/oc-widgets/oc-connect-widget/index.js:17:247
+    at async z (https://b2b-static.oddschecker.com/oc-widgets/assets/widget-kOpvV3eR.js:3:13358)
+    at async C.connectedCallback (https://b2b-static.oddschecker.com/oc-widgets/oc-connect-widget/index.js:17:210) @ https://b2b-static.oddschecker.com/oc-widgets/assets/widget-kOpvV3eR.js:2

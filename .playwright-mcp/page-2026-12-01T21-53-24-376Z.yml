@@ -1,0 +1,51 @@
+- generic [active] [ref=e1]:
+  - region "We value your privacy" [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e6]:
+        - generic [ref=e7]:
+          - heading "We value your privacy" [level=2] [ref=e8]
+          - generic [ref=e9]:
+            - paragraph [ref=e10]:
+              - text: We and
+              - button "our 1039 partners" [ref=e11] [cursor=pointer]
+              - text: use cookies and other tracking technologies to improve your experience on our website. We may store and/or access information on a device and process personal data, such as your IP address and browsing data, for personalised advertising and content, advertising and content measurement, audience research and services development. Additionally, we may utilize precise geolocation data and identification through device scanning.
+            - paragraph [ref=e12]: Please note that your choices apply across all our subdomains. Once you give consent, a floating button will appear at the bottom of your screen, allowing you to change or withdraw your consent at any time. We respect your choices and are committed to providing you with a transparent and secure browsing experience.
+        - group [ref=e13]:
+          - button "Customise" [ref=e14] [cursor=pointer]
+          - button "Reject All" [ref=e15] [cursor=pointer]
+          - button "Accept All" [ref=e16] [cursor=pointer]
+      - generic [ref=e19]:
+        - text: Powered by
+        - link "Visit CookieYes website" [ref=e20] [cursor=pointer]:
+          - /url: https://www.cookieyes.com/product/cookie-consent/?ref=cypbcyb&utm_source=cookie-banner&utm_medium=fl-branding
+  - generic [ref=e35]:
+    - banner [ref=e38]:
+      - link [ref=e39] [cursor=pointer]:
+        - /url: /
+        - img "PDC Logo" [ref=e40]
+      - generic [ref=e41]:
+        - navigation [ref=e44]
+        - generic [ref=e46]: PDC
+    - main [ref=e51]:
+      - button [ref=e59] [cursor=pointer]:
+        - tab [ref=e60]
+    - contentinfo [ref=e77]:
+      - generic [ref=e82]:
+        - generic [ref=e83]:
+          - link "Help Centre" [ref=e84] [cursor=pointer]:
+            - /url: "https://pdctvsupport.zendesk.com/hc/en-gb "
+          - link "About Us" [ref=e85] [cursor=pointer]:
+            - /url: /about-us
+          - link "Contact Us" [ref=e86] [cursor=pointer]:
+            - /url: /contact-us
+          - link "PDC Partners" [ref=e87] [cursor=pointer]:
+            - /url: /pdc-partners
+          - link "PDC & CSR" [ref=e88] [cursor=pointer]:
+            - /url: /pdc-csr
+          - link "Terms & Conditions" [ref=e89] [cursor=pointer]:
+            - /url: /terms-and-conditions
+          - link "Privacy Policy" [ref=e90] [cursor=pointer]:
+            - /url: /privacy-policy
+          - link "Cookie Policy" [ref=e91] [cursor=pointer]:
+            - /url: /cookie-policy
+        - paragraph [ref=e92]: © 2026 PDC
