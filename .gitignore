@@ -1,1 +1,5 @@
 .playwright-mcp/
+node_modules/
+tools/cache/
+tools/logs/
+tools/import.local.json

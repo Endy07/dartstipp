@@ -1,0 +1,2308 @@
+{
+    "tournament": {
+        "slug": "vb-2026-27",
+        "name": "Világbajnokság 2026/27",
+        "kind": "wc",
+        "unit": "sets",
+        "starts_on": "2026-12-11",
+        "ends_on": "2027-01-03",
+        "source_ref": "pdc:10873"
+    },
+    "darters": [
+        {
+            "id": "pdc:142",
+            "name": "Dave Chisnall",
+            "nickname": "Chizzy",
+            "country": "GB-ENG",
+            "ranking": 33
+        },
+        {
+            "id": "pdc:31491",
+            "name": "Lisa Ashton",
+            "nickname": "The Lancashire Rose",
+            "country": "GB-ENG",
+            "ranking": 158
+        },
+        {
+            "id": "pdc:30829",
+            "name": "Mike De Decker",
+            "nickname": "Real Deal",
+            "country": "BE",
+            "ranking": 35
+        },
+        {
+            "id": "pdc:11870",
+            "name": "Nitin Kumar",
+            "nickname": "The Royal Bengal",
+            "country": "IN",
+            "ranking": null
+        },
+        {
+            "id": "pdc:31027",
+            "name": "Richard Veenstra",
+            "nickname": "Flyers",
+            "country": "NL",
+            "ranking": 57
+        },
+        {
+            "id": "pdc:35633",
+            "name": "Man Lok Leung",
+            "nickname": "The Challenger",
+            "country": "HK",
+            "ranking": null
+        },
+        {
+            "id": "pdc:11804",
+            "name": "Luke Woodhouse",
+            "nickname": "Woody",
+            "country": "GB-ENG",
+            "ranking": 19
+        },
+        {
+            "id": "pdc:33666",
+            "name": "Ben Robb",
+            "nickname": "BigRig",
+            "country": "NZ",
+            "ranking": null
+        },
+        {
+            "id": "pdc:31356",
+            "name": "Danny Noppert",
+            "nickname": "The Freeze",
+            "country": "NL",
+            "ranking": 15
+        },
+        {
+            "id": "pdc:41371",
+            "name": "Brayden Hall",
+            "nickname": "Bullshark",
+            "country": "CA",
+            "ranking": null
+        },
+        {
+            "id": "pdc:224",
+            "name": "Krzysztof Ratajski",
+            "nickname": "The Polish Eagle",
+            "country": "PL",
+            "ranking": 21
+        },
+        {
+            "id": "pdc:358",
+            "name": "Jim Long",
+            "nickname": "Gentleman",
+            "country": "CA",
+            "ranking": 86
+        },
+        {
+            "id": "pdc:33672",
+            "name": "Ricardo Pietreczko",
+            "nickname": "Pikachu",
+            "country": "DE",
+            "ranking": 34
+        },
+        {
+            "id": "pdc:34958",
+            "name": "Daniel Klose",
+            "nickname": "Dan the man",
+            "country": "DE",
+            "ranking": 135
+        },
+        {
+            "id": "pdc:11821",
+            "name": "Nathan Aspinall",
+            "nickname": "The Asp",
+            "country": "GB-ENG",
+            "ranking": 9
+        },
+        {
+            "id": "pdc:2713",
+            "name": "Jimmy van Schie",
+            "nickname": "The Dutch Sequoia",
+            "country": "NL",
+            "ranking": 89
+        },
+        {
+            "id": "pdc:31501",
+            "name": "Ryan Joyce",
+            "nickname": "Relentless",
+            "country": "GB-ENG",
+            "ranking": 27
+        },
+        {
+            "id": "pdc:41742",
+            "name": "Leon Weber",
+            "nickname": "",
+            "country": "DE",
+            "ranking": 92
+        },
+        {
+            "id": "pdc:33144",
+            "name": "Keane Barry",
+            "nickname": "Dynamite",
+            "country": "IE",
+            "ranking": 54
+        },
+        {
+            "id": "pdc:31493",
+            "name": "Fallon Sherrock",
+            "nickname": "Queen of the Palace",
+            "country": "GB-ENG",
+            "ranking": null
+        },
+        {
+            "id": "pdc:19",
+            "name": "Michael van Gerwen",
+            "nickname": "Mighty Mike",
+            "country": "NL",
+            "ranking": 6
+        },
+        {
+            "id": "pdc:37400",
+            "name": "Jose Marques",
+            "nickname": null,
+            "country": "PT",
+            "ranking": null
+        },
+        {
+            "id": "pdc:162",
+            "name": "Mickey Mansell",
+            "nickname": "Clonoe Cyclone",
+            "country": "IE",
+            "ranking": 48
+        },
+        {
+            "id": "pdc:38159",
+            "name": "Cam Crabtree",
+            "nickname": "Shazam",
+            "country": "GB-ENG",
+            "ranking": 67
+        },
+        {
+            "id": "pdc:136",
+            "name": "Brendan Dolan",
+            "nickname": "The History Maker",
+            "country": "IE",
+            "ranking": 47
+        },
+        {
+            "id": "pdc:42063",
+            "name": "Ryuta Arihara",
+            "nickname": "ALLY",
+            "country": "JP",
+            "ranking": null
+        },
+        {
+            "id": "pdc:139",
+            "name": "Peter Wright",
+            "nickname": "Snakebite",
+            "country": "GB-SCT",
+            "ranking": 36
+        },
+        {
+            "id": "pdc:39687",
+            "name": "Henry Coates",
+            "nickname": "Triple H",
+            "country": "GB-ENG",
+            "ranking": 85
+        },
+        {
+            "id": "pdc:11902",
+            "name": "Martin Schindler",
+            "nickname": "The Wall",
+            "country": "DE",
+            "ranking": 12
+        },
+        {
+            "id": "pdc:31213",
+            "name": "Mario Vandenbogaerde",
+            "nickname": "Super Mario",
+            "country": "BE",
+            "ranking": 71
+        },
+        {
+            "id": "pdc:153",
+            "name": "William O'Connor",
+            "nickname": "The Magpie",
+            "country": "IE",
+            "ranking": 29
+        },
+        {
+            "id": "pdc:31157",
+            "name": "Lihao Wen",
+            "nickname": "The Sword",
+            "country": "CN",
+            "ranking": null
+        },
+        {
+            "id": "pdc:11788",
+            "name": "Gerwyn Price",
+            "nickname": "The Iceman",
+            "country": "GB-WLS",
+            "ranking": 3
+        },
+        {
+            "id": "pdc:31498",
+            "name": "Raymond Smith",
+            "nickname": "Guru",
+            "country": "AU",
+            "ranking": 158
+        },
+        {
+            "id": "pdc:246",
+            "name": "Dirk van Duijvenbode",
+            "nickname": "Aubergenius",
+            "country": "NL",
+            "ranking": 23
+        },
+        {
+            "id": "pdc:49727",
+            "name": "Rudie van Staden",
+            "nickname": "Wolf",
+            "country": "ZA",
+            "ranking": null
+        },
+        {
+            "id": "pdc:876",
+            "name": "Stephen Bunting",
+            "nickname": "The Bullet",
+            "country": "GB-ENG",
+            "ranking": 10
+        },
+        {
+            "id": "pdc:47144",
+            "name": "Motomu Sakai",
+            "nickname": "The Creature",
+            "country": "JP",
+            "ranking": null
+        },
+        {
+            "id": "pdc:146",
+            "name": "Mensur Suljovic",
+            "nickname": "The Gentle",
+            "country": "AT",
+            "ranking": 53
+        },
+        {
+            "id": "pdc:44684",
+            "name": "Stef Kosters",
+            "nickname": null,
+            "country": "NL",
+            "ranking": 230
+        },
+        {
+            "id": "pdc:271",
+            "name": "Ricky Evans",
+            "nickname": "Rapid",
+            "country": "GB-ENG",
+            "ranking": 46
+        },
+        {
+            "id": "pdc:33598",
+            "name": "Darryl Pilgrim",
+            "nickname": "Mr P",
+            "country": "GB-ENG",
+            "ranking": 79
+        },
+        {
+            "id": "pdc:30844",
+            "name": "Jermaine Wattimena",
+            "nickname": "The Machine Gun",
+            "country": "NL",
+            "ranking": 20
+        },
+        {
+            "id": "pdc:46095",
+            "name": "Jesus Salate",
+            "nickname": "Salate",
+            "country": "AR",
+            "ranking": 228
+        },
+        {
+            "id": "pdc:31028",
+            "name": "Ritchie Edhouse",
+            "nickname": "Madhouse",
+            "country": "GB-ENG",
+            "ranking": 58
+        },
+        {
+            "id": "pdc:31502",
+            "name": "Darius Labanauskas",
+            "nickname": "Lucky D",
+            "country": "LT",
+            "ranking": 87
+        },
+        {
+            "id": "pdc:32078",
+            "name": "Bradley Brooks",
+            "nickname": "Bam Bam",
+            "country": "GB-ENG",
+            "ranking": 52
+        },
+        {
+            "id": "pdc:41158",
+            "name": "Paul Krohne",
+            "nickname": null,
+            "country": "DE",
+            "ranking": 145
+        },
+        {
+            "id": "pdc:34874",
+            "name": "Niko Springer",
+            "nickname": "Meenzer Bub",
+            "country": "DE",
+            "ranking": 30
+        },
+        {
+            "id": "pdc:43829",
+            "name": "Tom Bissell",
+            "nickname": "Bizzness",
+            "country": "GB-ENG",
+            "ranking": 76
+        },
+        {
+            "id": "pdc:317",
+            "name": "Raymond van Barneveld",
+            "nickname": "Barney",
+            "country": "NL",
+            "ranking": 50
+        },
+        {
+            "id": "pdc:42633",
+            "name": "Gemma Hayter",
+            "nickname": null,
+            "country": "GB-ENG",
+            "ranking": null
+        },
+        {
+            "id": "pdc:11795",
+            "name": "Rob Owen",
+            "nickname": "Stack Attack",
+            "country": "GB-WLS",
+            "ranking": 60
+        },
+        {
+            "id": "pdc:380",
+            "name": "David Cameron",
+            "nickname": "Excalibur",
+            "country": "CA",
+            "ranking": null
+        },
+        {
+            "id": "pdc:36287",
+            "name": "Sebastian Bialecki",
+            "nickname": "The Bolt",
+            "country": "PL",
+            "ranking": 41
+        },
+        {
+            "id": "pdc:183",
+            "name": "Christian Perez",
+            "nickname": "Ian",
+            "country": "PH",
+            "ranking": null
+        },
+        {
+            "id": "pdc:2771",
+            "name": "Karel Sedlacek",
+            "nickname": "Evil Charlie",
+            "country": "CZ",
+            "ranking": 38
+        },
+        {
+            "id": "pdc:46707",
+            "name": "David Munyua",
+            "nickname": "WHY NOT",
+            "country": "KE",
+            "ranking": null
+        },
+        {
+            "id": "pdc:38552",
+            "name": "Josh Rock",
+            "nickname": "Rocky",
+            "country": "GB-NIR",
+            "ranking": 13
+        },
+        {
+            "id": "pdc:35168",
+            "name": "Adam Gawlas",
+            "nickname": "Flawlas",
+            "country": "CZ",
+            "ranking": 98
+        },
+        {
+            "id": "pdc:32102",
+            "name": "Luke Humphries",
+            "nickname": "Cool Hand",
+            "country": "GB-ENG",
+            "ranking": 4
+        },
+        {
+            "id": "pdc:38149",
+            "name": "Owen Bates",
+            "nickname": "N/A",
+            "country": "GB-ENG",
+            "ranking": 96
+        },
+        {
+            "id": "pdc:32895",
+            "name": "Kevin Doets",
+            "nickname": "Hawk Eye",
+            "country": "NL",
+            "ranking": 17
+        },
+        {
+            "id": "pdc:40395",
+            "name": "Dawid Herberg",
+            "nickname": "Big Win",
+            "country": "PL",
+            "ranking": null
+        },
+        {
+            "id": "pdc:36314",
+            "name": "Damon Heta",
+            "nickname": "The Heat",
+            "country": "AU",
+            "ranking": 22
+        },
+        {
+            "id": "pdc:35046",
+            "name": "Anton Ostlund",
+            "nickname": "One-Ton",
+            "country": "SE",
+            "ranking": 131
+        },
+        {
+            "id": "pdc:32037",
+            "name": "Ryan Searle",
+            "nickname": "Heavy Metal",
+            "country": "GB-ENG",
+            "ranking": 14
+        },
+        {
+            "id": "pdc:32627",
+            "name": "Tom Sykes",
+            "nickname": "The Castleford Tiger",
+            "country": "GB-ENG",
+            "ranking": 74
+        },
+        {
+            "id": "pdc:37349",
+            "name": "Alan Soutar",
+            "nickname": "Soots",
+            "country": "GB-SCT",
+            "ranking": 56
+        },
+        {
+            "id": "pdc:33768",
+            "name": "Alexander Merkx",
+            "nickname": "The Great ",
+            "country": "NL",
+            "ranking": 91
+        },
+        {
+            "id": "pdc:36303",
+            "name": "Justin Hood",
+            "nickname": "The Pocket Rocket",
+            "country": "GB-ENG",
+            "ranking": 39
+        },
+        {
+            "id": "pdc:30977",
+            "name": "Daniel Larsson",
+            "nickname": null,
+            "country": "SE",
+            "ranking": null
+        },
+        {
+            "id": "pdc:2554",
+            "name": "Daryl Gurney",
+            "nickname": "Superchin",
+            "country": "GB-NIR",
+            "ranking": 31
+        },
+        {
+            "id": "pdc:39583",
+            "name": "Andras Borbely",
+            "nickname": null,
+            "country": "HU",
+            "ranking": 188
+        },
+        {
+            "id": "pdc:30843",
+            "name": "Cristo Reyes",
+            "nickname": "The Spartan",
+            "country": "ES",
+            "ranking": 62
+        },
+        {
+            "id": "pdc:47320",
+            "name": "Archie Self",
+            "nickname": "The Archer",
+            "country": "GB-ENG",
+            "ranking": 151
+        },
+        {
+            "id": "pdc:30859",
+            "name": "Jonny Clayton",
+            "nickname": "The Ferret",
+            "country": "GB-WLS",
+            "ranking": 5
+        },
+        {
+            "id": "pdc:33558",
+            "name": "Joe Hunt",
+            "nickname": "Joe Boy",
+            "country": "GB-ENG",
+            "ranking": 84
+        },
+        {
+            "id": "pdc:36373",
+            "name": "James Hurrell",
+            "nickname": "Hillbilly",
+            "country": "GB-ENG",
+            "ranking": 45
+        },
+        {
+            "id": "pdc:38279",
+            "name": "Charlie Manby",
+            "nickname": "Champagne",
+            "country": "GB-ENG",
+            "ranking": 78
+        },
+        {
+            "id": "pdc:754",
+            "name": "Ross Smith",
+            "nickname": "Smudger",
+            "country": "GB-ENG",
+            "ranking": 7
+        },
+        {
+            "id": "pdc:32107",
+            "name": "Rusty-Jake Rodriguez",
+            "nickname": "RJR #3",
+            "country": "AT",
+            "ranking": 118
+        },
+        {
+            "id": "pdc:104",
+            "name": "Michael Smith",
+            "nickname": "Bully Boy",
+            "country": "GB-ENG",
+            "ranking": 37
+        },
+        {
+            "id": "pdc:43235",
+            "name": "Brody Klinge",
+            "nickname": "",
+            "country": "AU",
+            "ranking": null
+        },
+        {
+            "id": "pdc:156",
+            "name": "Kim Huybrechts",
+            "nickname": "The Hurricane",
+            "country": "BE",
+            "ranking": 44
+        },
+        {
+            "id": "pdc:176",
+            "name": "Haruki Muramatsu",
+            "nickname": "Rising Sun",
+            "country": "JP",
+            "ranking": null
+        },
+        {
+            "id": "pdc:31041",
+            "name": "Rob Cross",
+            "nickname": "Voltage",
+            "country": "GB-ENG",
+            "ranking": 24
+        },
+        {
+            "id": "pdc:33908",
+            "name": "Derek Coulson",
+            "nickname": "DC",
+            "country": "GB-WLS",
+            "ranking": 116
+        },
+        {
+            "id": "pdc:33009",
+            "name": "Lukas Wenig",
+            "nickname": "Luu",
+            "country": "DE",
+            "ranking": 65
+        },
+        {
+            "id": "pdc:37010",
+            "name": "Vicky Pruim",
+            "nickname": "",
+            "country": "SE",
+            "ranking": null
+        },
+        {
+            "id": "pdc:32094",
+            "name": "Madars Razma",
+            "nickname": "Latvian Razmatazz",
+            "country": "LV",
+            "ranking": 49
+        },
+        {
+            "id": "pdc:32736",
+            "name": "Paolo Nebrida",
+            "nickname": "Pow",
+            "country": "PH",
+            "ranking": 138
+        },
+        {
+            "id": "pdc:4",
+            "name": "Gary Anderson",
+            "nickname": "The Flying Scotsman",
+            "country": "GB-SCT",
+            "ranking": 18
+        },
+        {
+            "id": "pdc:34625",
+            "name": "Jurjen van der Velde",
+            "nickname": "-",
+            "country": "NL",
+            "ranking": 99
+        },
+        {
+            "id": "pdc:33091",
+            "name": "Gian van Veen",
+            "nickname": "The Giant",
+            "country": "NL",
+            "ranking": 2
+        },
+        {
+            "id": "pdc:2620",
+            "name": "Frederick Krueger",
+            "nickname": null,
+            "country": "US",
+            "ranking": null
+        },
+        {
+            "id": "pdc:231",
+            "name": "Andrew Gilding",
+            "nickname": "Goldfinger",
+            "country": "GB-ENG",
+            "ranking": 28
+        },
+        {
+            "id": "pdc:37069",
+            "name": "Lok Yin Lee",
+            "nickname": "Dragon Boy",
+            "country": "HK",
+            "ranking": null
+        },
+        {
+            "id": "pdc:32081",
+            "name": "Connor Scutt",
+            "nickname": "The Sniper",
+            "country": "GB-ENG",
+            "ranking": 55
+        },
+        {
+            "id": "pdc:31593",
+            "name": "Carl Wilson",
+            "nickname": "Gok",
+            "country": "GB-ENG",
+            "ranking": null
+        },
+        {
+            "id": "pdc:76",
+            "name": "Ian White",
+            "nickname": "Diamond",
+            "country": "GB-ENG",
+            "ranking": 59
+        },
+        {
+            "id": "pdc:49728",
+            "name": "Kam Weng Cheng",
+            "nickname": null,
+            "country": "MO",
+            "ranking": null
+        },
+        {
+            "id": "pdc:11843",
+            "name": "Chris Dobey",
+            "nickname": "Hollywood",
+            "country": "GB-ENG",
+            "ranking": 16
+        },
+        {
+            "id": "pdc:31054",
+            "name": "Cor Dekker",
+            "nickname": "Sheriff",
+            "country": "NO",
+            "ranking": 80
+        },
+        {
+            "id": "pdc:32956",
+            "name": "Wessel Nijman",
+            "nickname": "",
+            "country": "NL",
+            "ranking": 11
+        },
+        {
+            "id": "pdc:35892",
+            "name": "Jamai van den Herik",
+            "nickname": "Jamai",
+            "country": "NL",
+            "ranking": 223
+        },
+        {
+            "id": "pdc:33014",
+            "name": "Niels Zonneveld",
+            "nickname": "Triple Z",
+            "country": "NL",
+            "ranking": 26
+        },
+        {
+            "id": "pdc:72",
+            "name": "Gary Mawson",
+            "nickname": "The Mawler",
+            "country": "US",
+            "ranking": null
+        },
+        {
+            "id": "pdc:32079",
+            "name": "Callan Rydz",
+            "nickname": "The Riot",
+            "country": "GB-ENG",
+            "ranking": 42
+        },
+        {
+            "id": "pdc:49046",
+            "name": "Kaya Baysal",
+            "nickname": "Long Pockets",
+            "country": "TR",
+            "ranking": null
+        },
+        {
+            "id": "pdc:2040",
+            "name": "Cameron Menzies",
+            "nickname": "Cammy",
+            "country": "GB-SCT",
+            "ranking": 25
+        },
+        {
+            "id": "pdc:45904",
+            "name": "Jack Drayton",
+            "nickname": "",
+            "country": "GB-ENG",
+            "ranking": null
+        },
+        {
+            "id": "pdc:11156",
+            "name": "Gabriel Clemens",
+            "nickname": "German Giant",
+            "country": "DE",
+            "ranking": 43
+        },
+        {
+            "id": "pdc:39658",
+            "name": "Mal Cuming",
+            "nickname": "The Bull",
+            "country": "AU",
+            "ranking": null
+        },
+        {
+            "id": "pdc:22",
+            "name": "James Wade",
+            "nickname": "The Machine",
+            "country": "GB-ENG",
+            "ranking": 8
+        },
+        {
+            "id": "pdc:36640",
+            "name": "Beau Greaves",
+            "nickname": "Beau & Arrow",
+            "country": "GB-ENG",
+            "ranking": 73
+        },
+        {
+            "id": "pdc:36712",
+            "name": "Scott Williams",
+            "nickname": "Shaggy",
+            "country": "GB-ENG",
+            "ranking": 51
+        },
+        {
+            "id": "pdc:668",
+            "name": "Jeffrey De Zwaan",
+            "nickname": "The Black Cobra",
+            "country": "NL",
+            "ranking": 101
+        },
+        {
+            "id": "pdc:33630",
+            "name": "Maik Kuivenhoven",
+            "nickname": null,
+            "country": "NL",
+            "ranking": 61
+        },
+        {
+            "id": "pdc:43097",
+            "name": "Adam Sevada",
+            "nickname": "The Reaper",
+            "country": "US",
+            "ranking": 158
+        },
+        {
+            "id": "pdc:585",
+            "name": "Max Hopp",
+            "nickname": "Maximiser",
+            "country": "DE",
+            "ranking": 63
+        },
+        {
+            "id": "pdc:32087",
+            "name": "Greg Ritchie",
+            "nickname": null,
+            "country": "GB-SCT",
+            "ranking": 100
+        },
+        {
+            "id": "pdc:31031",
+            "name": "Jeffrey De Graaf",
+            "nickname": null,
+            "country": "SE",
+            "ranking": 40
+        },
+        {
+            "id": "pdc:39689",
+            "name": "David Fidler",
+            "nickname": "Watermelon",
+            "country": "CZ",
+            "ranking": null
+        },
+        {
+            "id": "pdc:81",
+            "name": "Joe Cullen",
+            "nickname": "The Rockstar",
+            "country": "GB-ENG",
+            "ranking": 32
+        },
+        {
+            "id": "pdc:38498",
+            "name": "Tommy Morris",
+            "nickname": "The Gun",
+            "country": "GB-ENG",
+            "ranking": 69
+        },
+        {
+            "id": "pdc:40676",
+            "name": "Luke Littler",
+            "nickname": "The Nuke",
+            "country": "GB-ENG",
+            "ranking": 1
+        },
+        {
+            "id": "pdc:11109",
+            "name": "Christian Kist",
+            "nickname": "The Lipstick",
+            "country": "NL",
+            "ranking": 81
+        }
+    ],
+    "matches": [
+        {
+            "id": "pdc:518514",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-11T19:15:00Z",
+            "a": "pdc:81",
+            "b": "pdc:38498",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-11T19:00:00Z"
+        },
+        {
+            "id": "pdc:518573",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-11T20:15:00Z",
+            "a": "pdc:585",
+            "b": "pdc:32087",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-11T19:00:00Z"
+        },
+        {
+            "id": "pdc:518512",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-11T21:15:00Z",
+            "a": "pdc:40676",
+            "b": "pdc:11109",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-11T19:00:00Z"
+        },
+        {
+            "id": "pdc:518523",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-11T22:15:00Z",
+            "a": "pdc:31031",
+            "b": "pdc:39689",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-11T19:00:00Z"
+        },
+        {
+            "id": "pdc:518515",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-12T12:45:00Z",
+            "a": "pdc:36712",
+            "b": "pdc:668",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-12T12:30:00Z"
+        },
+        {
+            "id": "pdc:518522",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-12T13:45:00Z",
+            "a": "pdc:2040",
+            "b": "pdc:45904",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-12T12:30:00Z"
+        },
+        {
+            "id": "pdc:518525",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-12T14:45:00Z",
+            "a": "pdc:32079",
+            "b": "pdc:49046",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-12T12:30:00Z"
+        },
+        {
+            "id": "pdc:518572",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-12T15:45:00Z",
+            "a": "pdc:32956",
+            "b": "pdc:35892",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-12T12:30:00Z"
+        },
+        {
+            "id": "pdc:518513",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-12T19:15:00Z",
+            "a": "pdc:33630",
+            "b": "pdc:43097",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-12T19:00:00Z"
+        },
+        {
+            "id": "pdc:518554",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-12T20:45:00Z",
+            "a": "pdc:33014",
+            "b": "pdc:72",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-12T19:00:00Z"
+        },
+        {
+            "id": "pdc:518520",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-12T21:15:00Z",
+            "a": "pdc:22",
+            "b": "pdc:36640",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-12T19:00:00Z"
+        },
+        {
+            "id": "pdc:518521",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-12T22:15:00Z",
+            "a": "pdc:11156",
+            "b": "pdc:39658",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-12T19:00:00Z"
+        },
+        {
+            "id": "pdc:518517",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-13T12:45:00Z",
+            "a": "pdc:76",
+            "b": "pdc:49728",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-13T12:30:00Z"
+        },
+        {
+            "id": "pdc:518519",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-13T13:45:00Z",
+            "a": "pdc:32081",
+            "b": "pdc:31593",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-13T12:30:00Z"
+        },
+        {
+            "id": "pdc:518538",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-13T14:45:00Z",
+            "a": "pdc:231",
+            "b": "pdc:37069",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-13T12:30:00Z"
+        },
+        {
+            "id": "pdc:518516",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-13T15:45:00Z",
+            "a": "pdc:11843",
+            "b": "pdc:31054",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-13T12:30:00Z"
+        },
+        {
+            "id": "pdc:518555",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-13T19:15:00Z",
+            "a": "pdc:32094",
+            "b": "pdc:32736",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-13T19:00:00Z"
+        },
+        {
+            "id": "pdc:518557",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-13T20:15:00Z",
+            "a": "pdc:33009",
+            "b": "pdc:37010",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-13T19:00:00Z"
+        },
+        {
+            "id": "pdc:518544",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-13T21:15:00Z",
+            "a": "pdc:33091",
+            "b": "pdc:2620",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-13T19:00:00Z"
+        },
+        {
+            "id": "pdc:518550",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-13T22:15:00Z",
+            "a": "pdc:4",
+            "b": "pdc:34625",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-13T19:00:00Z"
+        },
+        {
+            "id": "pdc:518539",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-14T19:15:00Z",
+            "a": "pdc:156",
+            "b": "pdc:176",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-14T19:00:00Z"
+        },
+        {
+            "id": "pdc:518526",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-14T20:15:00Z",
+            "a": "pdc:31041",
+            "b": "pdc:33908",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-14T19:00:00Z"
+        },
+        {
+            "id": "pdc:518552",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-14T21:15:00Z",
+            "a": "pdc:754",
+            "b": "pdc:32107",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-14T19:00:00Z"
+        },
+        {
+            "id": "pdc:518551",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-14T22:15:00Z",
+            "a": "pdc:104",
+            "b": "pdc:43235",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-14T19:00:00Z"
+        },
+        {
+            "id": "pdc:518549",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-15T12:45:00Z",
+            "a": "pdc:36303",
+            "b": "pdc:30977",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-15T12:30:00Z"
+        },
+        {
+            "id": "pdc:518546",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-15T13:45:00Z",
+            "a": "pdc:2554",
+            "b": "pdc:39583",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-15T12:30:00Z"
+        },
+        {
+            "id": "pdc:518561",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-15T14:45:00Z",
+            "a": "pdc:37349",
+            "b": "pdc:33768",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-15T12:30:00Z"
+        },
+        {
+            "id": "pdc:518564",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-15T15:45:00Z",
+            "a": "pdc:32037",
+            "b": "pdc:32627",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-15T12:30:00Z"
+        },
+        {
+            "id": "pdc:518537",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-15T19:15:00Z",
+            "a": "pdc:30843",
+            "b": "pdc:47320",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-15T19:00:00Z"
+        },
+        {
+            "id": "pdc:518533",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-15T20:15:00Z",
+            "a": "pdc:36373",
+            "b": "pdc:38279",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-15T19:00:00Z"
+        },
+        {
+            "id": "pdc:518536",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-15T21:15:00Z",
+            "a": "pdc:30859",
+            "b": "pdc:33558",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-15T19:00:00Z"
+        },
+        {
+            "id": "pdc:518574",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-15T22:15:00Z",
+            "a": "pdc:36314",
+            "b": "pdc:35046",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-15T19:00:00Z"
+        },
+        {
+            "id": "pdc:518543",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-16T12:45:00Z",
+            "a": "pdc:36287",
+            "b": "pdc:183",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-16T12:30:00Z"
+        },
+        {
+            "id": "pdc:518553",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-16T13:45:00Z",
+            "a": "pdc:11795",
+            "b": "pdc:380",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-16T12:30:00Z"
+        },
+        {
+            "id": "pdc:518518",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-16T14:45:00Z",
+            "a": "pdc:32895",
+            "b": "pdc:40395",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-16T12:30:00Z"
+        },
+        {
+            "id": "pdc:518532",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-16T15:45:00Z",
+            "a": "pdc:38552",
+            "b": "pdc:35168",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-16T12:30:00Z"
+        },
+        {
+            "id": "pdc:518541",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-16T19:15:00Z",
+            "a": "pdc:2771",
+            "b": "pdc:46707",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-16T19:00:00Z"
+        },
+        {
+            "id": "pdc:518559",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-16T20:15:00Z",
+            "a": "pdc:317",
+            "b": "pdc:42633",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-16T19:00:00Z"
+        },
+        {
+            "id": "pdc:518528",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-16T21:15:00Z",
+            "a": "pdc:32102",
+            "b": "pdc:38149",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-16T19:00:00Z"
+        },
+        {
+            "id": "pdc:518562",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-16T22:15:00Z",
+            "a": "pdc:34874",
+            "b": "pdc:43829",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-16T19:00:00Z"
+        },
+        {
+            "id": "pdc:518547",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-17T12:45:00Z",
+            "a": "pdc:146",
+            "b": "pdc:44684",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-17T12:30:00Z"
+        },
+        {
+            "id": "pdc:518531",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-17T13:45:00Z",
+            "a": "pdc:31028",
+            "b": "pdc:31502",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-17T12:30:00Z"
+        },
+        {
+            "id": "pdc:518558",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-17T14:45:00Z",
+            "a": "pdc:246",
+            "b": "pdc:49727",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-17T12:30:00Z"
+        },
+        {
+            "id": "pdc:518556",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-17T15:45:00Z",
+            "a": "pdc:876",
+            "b": "pdc:47144",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-17T12:30:00Z"
+        },
+        {
+            "id": "pdc:518529",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-17T19:15:00Z",
+            "a": "pdc:32078",
+            "b": "pdc:41158",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-17T19:00:00Z"
+        },
+        {
+            "id": "pdc:518534",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-17T20:15:00Z",
+            "a": "pdc:30844",
+            "b": "pdc:46095",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-17T19:00:00Z"
+        },
+        {
+            "id": "pdc:518560",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-17T21:15:00Z",
+            "a": "pdc:11788",
+            "b": "pdc:31498",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-17T19:00:00Z"
+        },
+        {
+            "id": "pdc:518535",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-17T22:15:00Z",
+            "a": "pdc:271",
+            "b": "pdc:33598",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-17T19:00:00Z"
+        },
+        {
+            "id": "pdc:518563",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-18T12:45:00Z",
+            "a": "pdc:136",
+            "b": "pdc:42063",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-18T12:30:00Z"
+        },
+        {
+            "id": "pdc:518570",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-18T13:45:00Z",
+            "a": "pdc:31501",
+            "b": "pdc:41742",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-18T12:30:00Z"
+        },
+        {
+            "id": "pdc:518545",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-18T14:45:00Z",
+            "a": "pdc:139",
+            "b": "pdc:39687",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-18T12:30:00Z"
+        },
+        {
+            "id": "pdc:518540",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-18T15:45:00Z",
+            "a": "pdc:11902",
+            "b": "pdc:31213",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-18T12:30:00Z"
+        },
+        {
+            "id": "pdc:518565",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-18T19:15:00Z",
+            "a": "pdc:162",
+            "b": "pdc:38159",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-18T19:00:00Z"
+        },
+        {
+            "id": "pdc:518569",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-18T20:15:00Z",
+            "a": "pdc:33144",
+            "b": "pdc:31493",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-18T19:00:00Z"
+        },
+        {
+            "id": "pdc:518568",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-18T21:15:00Z",
+            "a": "pdc:19",
+            "b": "pdc:37400",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-18T19:00:00Z"
+        },
+        {
+            "id": "pdc:518530",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-18T22:15:00Z",
+            "a": "pdc:153",
+            "b": "pdc:31157",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-18T19:00:00Z"
+        },
+        {
+            "id": "pdc:518567",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-19T12:45:00Z",
+            "a": "pdc:31027",
+            "b": "pdc:35633",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-19T12:30:00Z"
+        },
+        {
+            "id": "pdc:518575",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-19T13:40:00Z",
+            "a": "pdc:142",
+            "b": "pdc:31491",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-19T12:30:00Z"
+        },
+        {
+            "id": "pdc:518542",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-19T14:45:00Z",
+            "a": "pdc:224",
+            "b": "pdc:358",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-19T12:30:00Z"
+        },
+        {
+            "id": "pdc:518548",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-19T15:45:00Z",
+            "a": "pdc:31356",
+            "b": "pdc:41371",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-19T12:30:00Z"
+        },
+        {
+            "id": "pdc:518571",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-19T19:15:00Z",
+            "a": "pdc:30829",
+            "b": "pdc:11870",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-19T19:00:00Z"
+        },
+        {
+            "id": "pdc:518527",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-19T20:15:00Z",
+            "a": "pdc:33672",
+            "b": "pdc:34958",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-19T19:00:00Z"
+        },
+        {
+            "id": "pdc:518524",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-19T21:15:00Z",
+            "a": "pdc:11821",
+            "b": "pdc:2713",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-19T19:00:00Z"
+        },
+        {
+            "id": "pdc:518566",
+            "round": "1. kör",
+            "round_ord": 1,
+            "starts_at": "2026-12-19T22:15:00Z",
+            "a": "pdc:11804",
+            "b": "pdc:33666",
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-19T19:00:00Z"
+        },
+        {
+            "id": "pdc:518576",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518577",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518578",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518579",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518580",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518581",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518582",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518583",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518584",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518585",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518586",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518587",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518588",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518589",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518590",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518591",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518592",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518593",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518594",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518595",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518596",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518597",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518598",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518599",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518600",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518601",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518602",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518603",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518604",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518605",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518606",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518607",
+            "round": "2. kör",
+            "round_ord": 2,
+            "starts_at": "2026-12-20T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 5,
+            "status": "open",
+            "lock_at": "2026-12-20T12:15:00Z"
+        },
+        {
+            "id": "pdc:518608",
+            "round": "3. kör",
+            "round_ord": 3,
+            "starts_at": "2026-12-27T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-27T12:15:00Z"
+        },
+        {
+            "id": "pdc:518609",
+            "round": "3. kör",
+            "round_ord": 3,
+            "starts_at": "2026-12-27T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-27T12:15:00Z"
+        },
+        {
+            "id": "pdc:518610",
+            "round": "3. kör",
+            "round_ord": 3,
+            "starts_at": "2026-12-27T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-27T12:15:00Z"
+        },
+        {
+            "id": "pdc:518611",
+            "round": "3. kör",
+            "round_ord": 3,
+            "starts_at": "2026-12-27T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-27T12:15:00Z"
+        },
+        {
+            "id": "pdc:518612",
+            "round": "3. kör",
+            "round_ord": 3,
+            "starts_at": "2026-12-27T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-27T12:15:00Z"
+        },
+        {
+            "id": "pdc:518613",
+            "round": "3. kör",
+            "round_ord": 3,
+            "starts_at": "2026-12-27T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-27T12:15:00Z"
+        },
+        {
+            "id": "pdc:518614",
+            "round": "3. kör",
+            "round_ord": 3,
+            "starts_at": "2026-12-27T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-27T12:15:00Z"
+        },
+        {
+            "id": "pdc:518615",
+            "round": "3. kör",
+            "round_ord": 3,
+            "starts_at": "2026-12-27T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-27T12:15:00Z"
+        },
+        {
+            "id": "pdc:518616",
+            "round": "3. kör",
+            "round_ord": 3,
+            "starts_at": "2026-12-27T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-27T12:15:00Z"
+        },
+        {
+            "id": "pdc:518617",
+            "round": "3. kör",
+            "round_ord": 3,
+            "starts_at": "2026-12-27T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-27T12:15:00Z"
+        },
+        {
+            "id": "pdc:518618",
+            "round": "3. kör",
+            "round_ord": 3,
+            "starts_at": "2026-12-27T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-27T12:15:00Z"
+        },
+        {
+            "id": "pdc:518619",
+            "round": "3. kör",
+            "round_ord": 3,
+            "starts_at": "2026-12-27T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-27T12:15:00Z"
+        },
+        {
+            "id": "pdc:518620",
+            "round": "3. kör",
+            "round_ord": 3,
+            "starts_at": "2026-12-27T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-27T12:15:00Z"
+        },
+        {
+            "id": "pdc:518621",
+            "round": "3. kör",
+            "round_ord": 3,
+            "starts_at": "2026-12-27T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-27T12:15:00Z"
+        },
+        {
+            "id": "pdc:518622",
+            "round": "3. kör",
+            "round_ord": 3,
+            "starts_at": "2026-12-27T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-27T12:15:00Z"
+        },
+        {
+            "id": "pdc:518623",
+            "round": "3. kör",
+            "round_ord": 3,
+            "starts_at": "2026-12-27T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-27T12:15:00Z"
+        },
+        {
+            "id": "pdc:518624",
+            "round": "Nyolcaddöntő",
+            "round_ord": 4,
+            "starts_at": "2026-12-29T19:00:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-29T18:45:00Z"
+        },
+        {
+            "id": "pdc:518625",
+            "round": "Nyolcaddöntő",
+            "round_ord": 4,
+            "starts_at": "2026-12-29T19:00:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-29T18:45:00Z"
+        },
+        {
+            "id": "pdc:518626",
+            "round": "Nyolcaddöntő",
+            "round_ord": 4,
+            "starts_at": "2026-12-29T19:00:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-29T18:45:00Z"
+        },
+        {
+            "id": "pdc:518627",
+            "round": "Nyolcaddöntő",
+            "round_ord": 4,
+            "starts_at": "2026-12-29T19:00:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-29T18:45:00Z"
+        },
+        {
+            "id": "pdc:518628",
+            "round": "Nyolcaddöntő",
+            "round_ord": 4,
+            "starts_at": "2026-12-29T19:00:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-29T18:45:00Z"
+        },
+        {
+            "id": "pdc:518629",
+            "round": "Nyolcaddöntő",
+            "round_ord": 4,
+            "starts_at": "2026-12-29T19:00:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-29T18:45:00Z"
+        },
+        {
+            "id": "pdc:518630",
+            "round": "Nyolcaddöntő",
+            "round_ord": 4,
+            "starts_at": "2026-12-29T19:00:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-29T18:45:00Z"
+        },
+        {
+            "id": "pdc:518631",
+            "round": "Nyolcaddöntő",
+            "round_ord": 4,
+            "starts_at": "2026-12-29T19:00:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 7,
+            "status": "open",
+            "lock_at": "2026-12-29T18:45:00Z"
+        },
+        {
+            "id": "pdc:518632",
+            "round": "Negyeddöntő",
+            "round_ord": 5,
+            "starts_at": "2027-01-01T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 9,
+            "status": "open",
+            "lock_at": "2027-01-01T12:15:00Z"
+        },
+        {
+            "id": "pdc:518633",
+            "round": "Negyeddöntő",
+            "round_ord": 5,
+            "starts_at": "2027-01-01T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 9,
+            "status": "open",
+            "lock_at": "2027-01-01T12:15:00Z"
+        },
+        {
+            "id": "pdc:518634",
+            "round": "Negyeddöntő",
+            "round_ord": 5,
+            "starts_at": "2027-01-01T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 9,
+            "status": "open",
+            "lock_at": "2027-01-01T12:15:00Z"
+        },
+        {
+            "id": "pdc:518635",
+            "round": "Negyeddöntő",
+            "round_ord": 5,
+            "starts_at": "2027-01-01T12:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 9,
+            "status": "open",
+            "lock_at": "2027-01-01T12:15:00Z"
+        },
+        {
+            "id": "pdc:518636",
+            "round": "Elődöntő",
+            "round_ord": 6,
+            "starts_at": "2027-01-02T19:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 11,
+            "status": "open",
+            "lock_at": "2027-01-02T19:15:00Z"
+        },
+        {
+            "id": "pdc:518637",
+            "round": "Elődöntő",
+            "round_ord": 6,
+            "starts_at": "2027-01-02T19:30:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 11,
+            "status": "open",
+            "lock_at": "2027-01-02T19:15:00Z"
+        },
+        {
+            "id": "pdc:518638",
+            "round": "Döntő",
+            "round_ord": 7,
+            "starts_at": "2027-01-03T20:00:00Z",
+            "a": null,
+            "b": null,
+            "best_of": 13,
+            "status": "open",
+            "lock_at": "2027-01-03T19:45:00Z"
+        }
+    ]
+}

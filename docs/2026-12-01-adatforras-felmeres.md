@@ -37,6 +37,17 @@ Jó hír a magyar közönséghez: **ET11 – Hungarian Darts Trophy** (2026-ban 
 - **Eredmény:** a zárt próbán automatikusan a PDC API-ból (percenkénti lekérés az ülések alatt), az admin felülbírál.
   A nyilvános, kereskedelmi kiadáson: engedély esetén ugyanez; engedély nélkül admin-bevitel (napi 4–8 meccs, kb. 1 perc/meccs) vagy licencelt forrás.
 
+## 2. kör: ingyenes / olcsó, kereskedelmileg engedett forrás (2026-12-01, kutató alügynök, webes források)
+A felhasználó döntése: ingyenes + kereskedelmi → nagyon olcsó → kézi felvitel.
+- **Ingyenes és kereskedelmileg engedett, használható forrás nincs.** (Wikipedia: CC BY-SA, de késik, zárásra nem jó; TheSportsDB / api-sports / SportDevs nem ellenőrizhető vagy nincs darts.)
+- **1. jelölt — DataSportsAPI** (https://sportsapis.dev/apis/datasportsapi, harmadik fél összefoglalója): a darts minden csomagban; ingyenes csomag
+  (kártya nélkül, béta alatt 1000 kérés/nap, utána 100/nap), Starter $49/hó. Licenc: saját termékben kereskedelmi használat engedett,
+  a nyers adat továbbadása tilos. **Nem ellenőrzött:** a PDC VB lefedettsége, élő állapot, szett-eredmény → ingyenes fiókkal tesztelni (regisztráció = jóváhagyás kell).
+- **2. jelölt — Statorium Darts API** (https://statorium.com/darts-api): kifejezetten VB, Premier League, UK Open, Matchplay, Grand Prix, Grand Slam,
+  World Series; `fixture / live / played` állapot. Ár nem nyilvános (5 napos próba) → árajánlat kell.
+- **3. — Statscore** (~90 darts-verseny, European Tour is): valószínűleg 1000 €/hó körül — tartalék.
+- Nem javasolt: Flashscore-scraper (Apify), odds-API-k, Sportradar (drága), dartsdatabase (nincs engedély).
+
 ## Ami a felhasználóra vár
 1. Írjunk-e a PDC-nek (média/partnerség) engedélykérést az adat használatára? (Javaslat: igen, most — a válasz hetekig tarthat; addig zárt próba + admin.)
 2. A verseny-lista jóváhagyása (lásd a terv „Hatókör" részét + a European Tour).
