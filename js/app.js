@@ -159,7 +159,7 @@
           `<button class="qv${mine === v ? ' mine' : ''}" data-q="${esc(q.id)}" data-qv="${v}" aria-pressed="${mine === v}">${esc(qVal(q, v))}</button>`).join('')}</div>`;
       } else {
         body = `<form class="qform row" data-qform="${esc(q.id)}">
-          <input name="v" type="number" inputmode="numeric" min="${q.min}" max="${q.max}" value="${mine ?? ''}" placeholder="pl. ${esc(String(Math.round((q.min + Math.min(q.max, 2000)) / 2)))}" aria-label="${esc(q.label)}" required>
+          <input name="v" type="number" inputmode="numeric" min="${q.min}" max="${q.max}" value="${mine ?? ''}" placeholder="a tipped" aria-label="${esc(q.label)}" required>
           <button class="primary">${mine != null ? 'Módosítás' : 'Mentés'}</button></form>`;
       }
       body += `<p class="muted small">${mine != null ? `A tipped: <strong>${esc(qVal(q, mine))}</strong> · ` : ''}${q.count} tipp · tippelhető ${esc(lock)}-ig
