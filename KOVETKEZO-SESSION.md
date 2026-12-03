@@ -1,20 +1,19 @@
 # DartsTipp — következő session
 
-## 🧭 BELÉPÉSI PONT (2026-12-01 este)
-**Hol tartunk:** az MVP helyben kész és tesztelt (demó: `http://localhost/2026/DartsTipp/?demo`, admin `#admin`, PIN `0000`).
-A VB (2026-12-11 – 2027-01-03) 1. körének 64 meccse importálva, ülés szerinti zárással. Élesben még **nem fut** (nincs repó / Supabase).
-
-**Kész:** adatforrás-felmérés (`docs/2026-12-01-adatforras-felmeres.md`), döntések (`docs/2026-12-01-dontesek.md`),
-jog és üzlet (`docs/jog-es-uzlet.md`), séma + DB-teszt (PGlite), import (PDC), verseny-lista 2026–2027 (93 verseny), felület.
-
-**Következő (sorrendben):**
-1. Élesítés a felhasználóval: GitHub-repó `dartstipp` + Pages, Supabase-projekt (EU), séma, admin-PIN, `config.js`, első import — **jóváhagyás + a felhasználó fiókjai kellenek**.
-2. Ütemezett import a VB idejére: a szkript kész (`tools\import-hidden.vbs`, kipróbálva); a Feladatütemező-feladatot az élesítés után kell felvenni.
+## 🧭 BELÉPÉSI PONT (2026-12-03)
+**Hol tartunk:** **élesben fut** baráti körnek: https://endy07.github.io/dartstipp/ (admin: a cím végére `#admin`;
+a PIN a gépen, `tools/import.local.json` → `adminPin`). Supabase `dartstipp` (Frankfurt). A VB (2026-12-11 – 2027-01-03)
+127 meccse fent, az 1. kör 64 párosítása kész, ülés szerinti zárással. Élő próba (belépés, tipp, rossz PIN, admin, törlés) OK.
 
 **Döntés (2026-12-03):** most **baráti kör** — nincs DataSportsAPI / Statorium / PDC-levél; a nyilvános kiadás a VB utánra marad.
-3. Dec. 11-én mérni: ad-e a PDC API játék közben `Live`-szerű állapotot, és milyen gyorsan jön az eredmény.
-4. A 2. kör párosításai (dec. 20-tól) az importtal jönnek — ellenőrizni.
 
-**Félretéve:** statisztika / történet / profil (UfcTipp-szerű), magánligák (prémium), megosztás képként, emlékeztető (.ics).
+**Automatika:** Feladatütemező „DartsTipp import” 5 percenként (`tools\import-hidden.vbs`, napló `tools\logs\`); dec. 8-tól
+kezdi a VB-t húzni. Csak bekapcsolt, bejelentkezett gépen fut — egyébként admin-bevitel.
 
-**A felhasználó döntésére vár:** DataSportsAPI-próbafiók, Statorium-ajánlat, PDC-levél; ki a szolgáltató (könyvelő); domain; bevételi sorrend.
+**Következő (sorrendben):**
+1. Dec. 11. este: figyelni az első ülést — jön-e az eredmény a PDC API-ból (és milyen késéssel), van-e `Live`-szerű állapot; napló.
+2. A 2. kör párosításai (dec. 20-tól) az importtal jönnek — ellenőrizni.
+3. Ha a gép nem lehet mindig bekapcsolva: az import átköltöztetése Supabase `pg_cron` + `http`-re (a UfcTipp mintája) — javaslat.
+
+**Félretéve:** statisztika / történet / profil (UfcTipp-szerű), magánligák (prémium), megosztás képként, emlékeztető (.ics);
+nyilvános kiadás (adatlicenc, szolgáltató, domain, bevétel) — a VB után.

@@ -3,3 +3,4 @@ node_modules/
 tools/cache/
 tools/logs/
 tools/import.local.json
+supabase/.temp/

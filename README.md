@@ -54,7 +54,15 @@ győztes esetén ír; ha egyszerre több mint 2 tippelt, nyitott meccs párosít
 - `php tests/test-import.php` — PDC-válasz → csomag (mentett válaszokon, hálózat nélkül), benne az ülés szerinti zárás.
 - `node tests/db/run.mjs .` — a séma és a `supabase/test-001.sql` valódi Postgresen (PGlite, szerver és port nélkül; egyszer `cd tests/db && npm install`).
 
-## Telepítés (még NINCS megtörténve — a felhasználó jóváhagyásával, együtt)
+## Élesben (2026-12-03)
+- **Játék:** https://endy07.github.io/dartstipp/ · repó: https://github.com/Endy07/dartstipp (publikus, Pages: `main`, `/`)
+- **Supabase:** projekt `dartstipp` (`iohraipyqgmlrjnktdbx`, eu-central-1 / Frankfurt, ingyenes). Séma + `test-001` OK.
+- **Admin-PIN:** véletlen 8 jegyű, csak a gépen: `tools/import.local.json` → `adminPin` (verziókövetésen kívül); az adatbázisban bcrypt-lenyomat.
+  Új PIN: a `…` helyére a lenyomatot vagy a lenti `crypt(...)` sort.
+- **Ütemezés:** Feladatütemező „DartsTipp import”, 5 percenként `wscript tools\import-hidden.vbs` (csak bejelentkezett felhasználóval fut —
+  ha a gép ki van kapcsolva, az eredményt az adminban kell beírni). Napló: `tools\logs\`.
+
+## Telepítés lépései (egyszer megtörtént; újrahúzáshoz)
 1. Supabase: új projekt (EU / Frankfurt régió) → SQL Editor: `supabase/schema.sql`, majd `test-001.sql` („OK").
 2. Admin-PIN (a `…` helyére a saját PIN — a repóba nem kerül):
    `insert into settings (key, value) values ('admin_pin_hash', extensions.crypt('…', extensions.gen_salt('bf'))) on conflict (key) do update set value = excluded.value;`
