@@ -60,7 +60,9 @@ győztes esetén ír; ha egyszerre több mint 2 tippelt, nyitott meccs párosít
    `insert into settings (key, value) values ('admin_pin_hash', extensions.crypt('…', extensions.gen_salt('bf'))) on conflict (key) do update set value = excluded.value;`
 3. Project Settings → API keys: URL + publishable kulcs a `js/config.js`-be.
 4. GitHub: új repó `dartstipp` → push → Settings → Pages → `main`, `/ (root)`.
-5. `tools/import.local.json` kitöltése, `php tools/import.php vb-2026-27 --push`; ütemezés (Feladatütemező) a VB idejére: `--active --push` 5 percenként.
+5. `tools/import.local.json` kitöltése (minta: `import.local.example.json`), `php tools/import.php vb-2026-27 --push`.
+6. Ütemezés (Feladatütemező) a VB idejére: „DartsTipp import”, 5 percenként `wscript tools\import-hidden.vbs` (ablak nélkül,
+   napló: `tools\logs\import-ÉÉÉÉ-HH.log`; verseny előtt 3 nappal kezd, utána 1 nappal áll le). Kézi futtatás: `tools\import.cmd`.
 
 ## Jog és üzlet
 `docs/jog-es-uzlet.md` — szerencsejáték-jog (pont, nem pénz), márka (nincs PDC-logó, nincs fogadóiroda-szponzornév), GDPR, bevételi terv.

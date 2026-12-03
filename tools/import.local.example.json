@@ -1,0 +1,5 @@
+{
+  "supabaseUrl": "https://<projekt-azonosító>.supabase.co",
+  "supabaseKey": "<publishable kulcs — a secret / service_role SOHA>",
+  "adminPin": "<az admin-PIN — ez a fájl másolata (import.local.json) nincs verziókövetve>"
+}
