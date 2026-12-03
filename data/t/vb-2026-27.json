@@ -6,7 +6,19 @@
         "unit": "sets",
         "starts_on": "2026-12-11",
         "ends_on": "2027-01-03",
-        "source_ref": "pdc:10873"
+        "source_ref": "pdc:10873",
+        "conf": {
+            "tz": "Europe/London",
+            "best_of": {
+                "1. kör": 5,
+                "2. kör": 5,
+                "3. kör": 7,
+                "Nyolcaddöntő": 7,
+                "Negyeddöntő": 9,
+                "Elődöntő": 11,
+                "Döntő": 13
+            }
+        }
     },
     "darters": [
         {

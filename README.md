@@ -56,14 +56,22 @@ győztes esetén ír; ha egyszerre több mint 2 tippelt, nyitott meccs párosít
 ## Tesztek
 - `php tests/test-import.php` — PDC-válasz → csomag (mentett válaszokon, hálózat nélkül), benne az ülés szerinti zárás.
 - `node tests/db/run.mjs .` — a séma, a `supabase/test-001.sql` (alap) és a `test-002.sql` (bónuszkérdések) valódi Postgresen (PGlite, szerver és port nélkül; egyszer `cd tests/db && npm install`).
+- `node tests/db/probe-pcf.mjs .` — főpróba a lejátszott Players Championship Finals 2026-on: eredménylánc és pontok, idempotencia,
+  zárásvédelem, az SQL-átalakító = PHP (mindkét mentett válaszon), a felhős húzás pg_net-utánzattal (PHP kell hozzá; `PHP` környezeti változó).
 
 ## Élesben (2026-12-03)
 - **Játék:** https://endy07.github.io/dartstipp/ · repó: https://github.com/Endy07/dartstipp (publikus, Pages: `main`, `/`)
 - **Supabase:** projekt `dartstipp` (`iohraipyqgmlrjnktdbx`, eu-central-1 / Frankfurt, ingyenes). Séma + `test-001` OK.
 - **Admin-PIN:** véletlen 8 jegyű, csak a gépen: `tools/import.local.json` → `adminPin` (verziókövetésen kívül); az adatbázisban bcrypt-lenyomat.
   Új PIN: a `…` helyére a lenyomatot vagy a lenti `crypt(...)` sort.
-- **Ütemezés:** Feladatütemező „DartsTipp import”, 5 percenként `wscript tools\import-hidden.vbs` (csak bejelentkezett felhasználóval fut —
-  ha a gép ki van kapcsolva, az eredményt az adminban kell beírni). Napló: `tools\logs\`.
+- **Felhős import (2026-12-03, fő út):** `supabase/felho-import.sql` — pg_cron 2 percenként `pdc_tick()`: pg_net-tel lekéri a PDC-t,
+  `pdc_payload()` (a PHP-átalakító SQL-párja) → `sync_apply()`. Aktív: a verseny előtt 3 nappal – utána 1 nappal (a VB-n dec. 8-tól).
+  Állapot: `settings` `pdc_last` / `pdc_last_error` / `last_sync`; a hiba az admin-oldalon is látszik. Leállítás: `select cron.unschedule('dartstipp-pdc');`
+  Új versenynél egyszer a gépről kell feltölteni (`import.php <slug> --push`): ez viszi fel a versenyt és a `sync_conf`-ot (tz, best_of).
+- **Gépes import (tartalék):** Feladatütemező „DartsTipp import”, 5 percenként `wscript tools\import-hidden.vbs` (csak bejelentkezett
+  felhasználóval fut). Ugyanazt írja, mint a felhős; párhuzamosan futhatnak. Napló: `tools\logs\`.
+- **Zárásvédelem:** a PDC a kezdés után a tényleges időt írja be; az import egy már elmúlt zárást nem tol későbbre (nem nyit újra meccset).
+- **Meghívó a baráti körnek:** `docs/meghivo.md`.
 
 ## Telepítés lépései (egyszer megtörtént; újrahúzáshoz)
 1. Supabase: új projekt (EU / Frankfurt régió) → SQL Editor: `supabase/schema.sql`, majd `test-001.sql` („OK").
