@@ -89,6 +89,8 @@ function pdc_build_payload(array $fixtures, array $t, array $ranks = []): array 
     pdc_session_locks($matches);
 
     $tour = array_intersect_key($t, array_flip(['slug', 'name', 'kind', 'unit', 'starts_on', 'ends_on', 'source_ref']));
+    // a felhős húzás (supabase/felho-import.sql) ugyanezekkel számol: időzóna, körönkénti meccshossz
+    $tour['conf'] = ['tz' => $t['tz'] ?? 'Europe/London'] + (empty($t['best_of']) ? [] : ['best_of' => $t['best_of']]);
     return ['tournament' => $tour, 'darters' => array_values($darters), 'matches' => $matches];
 }
 

@@ -393,7 +393,11 @@
           <button data-act="void" class="ghost">Elmaradt</button>
           <button data-act="release" class="ghost" title="A kézi döntést visszaadja az automatának">Automata</button>
         </div></li>`;
-    app.innerHTML = `<section class="intro"><h1>Admin</h1><p class="muted">${esc(t ? t.name : '')}${board && board.last_sync ? ` · utolsó import: ${esc(JSON.parse(board.last_sync).at || '')}` : ''}</p></section>
+    const lastAt = board && board.last_sync ? Date.parse(JSON.parse(board.last_sync).at) : NaN;
+    const errAt = board && board.sync_error ? Date.parse(board.sync_error.slice(0, 19).replace(' ', 'T') + 'Z') : NaN;
+    const syncErr = errAt && !(errAt < lastAt) ? board.sync_error : '';
+    app.innerHTML = `<section class="intro"><h1>Admin</h1><p class="muted">${esc(t ? t.name : '')}${lastAt ? ` · utolsó import: ${esc(new Date(lastAt).toLocaleString('hu-HU'))}` : ''}</p>
+      ${syncErr ? `<p class="err">Az automatikus import legutóbb hibát jelzett (UTC): ${esc(syncErr)}</p>` : ''}</section>
       <h2>Eredményre vár</h2>${pending.length ? `<ul class="adm-list">${pending.map(row).join('')}</ul>` : '<p class="muted">Nincs.</p>'}
       <h2>Következő nyitott meccsek</h2><ul class="adm-list">${upcoming.map(row).join('')}</ul>
       <h2>Utoljára lejátszva</h2><ul class="adm-list">${finished.map(row).join('')}</ul>

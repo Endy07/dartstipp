@@ -26,6 +26,8 @@ create table if not exists tournaments (
   source_ref text,                                     -- a forrás azonosítója (pl. pdc:10873), ha van
   updated_at timestamptz not null default now()
 );
+-- a felhős húzáshoz (pdc_tick): {"tz": "Europe/London", "best_of": {"1. kör": 5, ...}} — a tools/import.php küldi
+alter table tournaments add column if not exists sync_conf jsonb;
 
 create table if not exists darters (
   id         text primary key,                         -- pl. pdc:40676, vagy kézi felvitelnél n:<név-slug>
@@ -288,7 +290,8 @@ language sql stable security definer set search_path = public as $$
     'questions', coalesce((select json_agg(question_json(q) order by q.ord, q.id)
                            from questions q where q.tournament = p_tournament), '[]'::json),
     'leaderboard', leaderboard_json(p_tournament),
-    'last_sync', (select value from settings where key = 'last_sync')
+    'last_sync', (select value from settings where key = 'last_sync'),
+    'sync_error', (select value from settings where key = 'pdc_last_error')   -- a felhős import utolsó hibája (felho-import.sql)
   );
 $$;
 
@@ -517,6 +520,17 @@ create or replace function admin_sync(p_pin text, p_payload json) returns json
 language plpgsql security definer set search_path = public, extensions as $$
 declare
   v_err text := auth_admin(p_pin);
+begin
+  if v_err is not null then
+    return json_build_object('error', v_err);
+  end if;
+  return sync_apply(p_payload);
+end $$;
+
+-- A csomag alkalmazása (belső, PIN nélkül): az admin_sync (gépről) és a felhős húzás (pdc_tick) hívja.
+create or replace function sync_apply(p_payload json) returns json
+language plpgsql security definer set search_path = public, extensions as $$
+declare
   t json := p_payload -> 'tournament';
   d json;
   x json;
@@ -525,9 +539,6 @@ declare
   v_new int := 0; v_upd int := 0; v_res int := 0; v_skip int := 0; v_repair int := 0;
   v_changed_with_picks int := 0;
 begin
-  if v_err is not null then
-    return json_build_object('error', v_err);
-  end if;
   v_slug := t ->> 'slug';
   if v_slug is null or (t ->> 'name') is null then
     return json_build_object('error', 'A csomagból hiányzik a verseny (slug, name).');
@@ -545,11 +556,12 @@ begin
     return json_build_object('error', format('%s tippelt meccs párosítása változna egyszerre — gyanús, elutasítva (force: true-val átengedhető).', v_changed_with_picks));
   end if;
 
-  insert into tournaments (slug, name, kind, starts_on, ends_on, unit, source_ref, updated_at)
+  insert into tournaments (slug, name, kind, starts_on, ends_on, unit, source_ref, sync_conf, updated_at)
   values (v_slug, t ->> 'name', coalesce(t ->> 'kind', 'other'), (t ->> 'starts_on')::date, (t ->> 'ends_on')::date,
-          coalesce(t ->> 'unit', 'legs'), t ->> 'source_ref', now())
+          coalesce(t ->> 'unit', 'legs'), t ->> 'source_ref', (t -> 'conf')::jsonb, now())
   on conflict (slug) do update set name = excluded.name, kind = excluded.kind, starts_on = excluded.starts_on,
-    ends_on = excluded.ends_on, unit = excluded.unit, source_ref = excluded.source_ref, updated_at = now();
+    ends_on = excluded.ends_on, unit = excluded.unit, source_ref = excluded.source_ref,
+    sync_conf = coalesce(excluded.sync_conf, tournaments.sync_conf), updated_at = now();
 
   for d in select * from json_array_elements(coalesce(p_payload -> 'darters', '[]'::json)) loop
     insert into darters (id, name, nickname, country, ranking, updated_at)
@@ -575,8 +587,13 @@ begin
         delete from picks where match_id = m.id;
         v_repair := v_repair + 1;
       end if;
+      -- Zárásvédelem (2026-12-03): a PDC a kezdés után a TÉNYLEGES időt írja be, ettől az ülés újraszámolt zárása
+      -- későbbre tolódhatna, és a már zárt meccs újra nyílna. Ha a zárás elmúlt és a párosítás ismert volt, marad.
       update matches set round = x ->> 'round', round_ord = coalesce((x ->> 'round_ord')::int, 0),
-        starts_at = (x ->> 'starts_at')::timestamptz, lock_at = (x ->> 'lock_at')::timestamptz, a = x ->> 'a', b = x ->> 'b', best_of = (x ->> 'best_of')::int,
+        starts_at = (x ->> 'starts_at')::timestamptz,
+        lock_at = case when m.a is not null and m.b is not null and coalesce(m.lock_at, m.starts_at) <= now()
+                       then coalesce(m.lock_at, m.starts_at) else (x ->> 'lock_at')::timestamptz end,
+        a = x ->> 'a', b = x ->> 'b', best_of = (x ->> 'best_of')::int,
         updated_at = now()
       where id = m.id;
       v_upd := v_upd + 1;
@@ -694,7 +711,85 @@ begin
   return json_build_object('reset', p_nick);
 end $$;
 
+-- ---------------------------------------------------------------- PDC → csomag, az adatbázisban (felhős húzás, 2026-12-03)
+-- A tools/lib/pdc.php pdc_build_payload() SQL-párja: ugyanazt a csomagot adja a PDC fixtures-válaszából
+-- (a két megvalósítás egyezését a tests/db/probe-pcf.mjs ellenőrzi a mentett válaszokon). A húzást a
+-- supabase/felho-import.sql ütemezi (pg_cron + pg_net); ez a rész hálózat nélkül tesztelhető.
+create or replace function pdc_round_name(p text) returns text
+language sql immutable as $$
+  select case p when 'Last 128' then '1. kör' when 'Last 64' then '2. kör' when 'Last 32' then '3. kör'
+                when 'Last 16' then 'Nyolcaddöntő' when 'Quarter-Final' then 'Negyeddöntő'
+                when 'Semi-Final' then 'Elődöntő' when 'Final' then 'Döntő' else p end;
+$$;
+
+-- p_ranks: {participantID: helyezés} (opcionális); ha nincs, a dartsos meglévő helyezése marad
+create or replace function pdc_payload(p_fx jsonb, p_t jsonb, p_ranks jsonb default null) returns jsonb
+language plpgsql stable set search_path = public as $$
+declare
+  v_tz text := coalesce(p_t #>> '{conf,tz}', 'Europe/London');
+  v_matches jsonb;
+  v_darters jsonb;
+begin
+  with rows as (
+    select r ->> 'id' as id, r -> 'attributes' as a, ord
+    from jsonb_array_elements(coalesce(p_fx -> 'data', '[]'::jsonb)) with ordinality as x(r, ord)
+  ), base as (
+    select id, a, ord, coalesce(a #>> '{stage,name}', '?') as stage,
+           coalesce(a ->> 'startDate', '9999') || ' ' || coalesce(a ->> 'startTime', '') as k,
+           nullif(a #>> '{participant1,participantID}', '') as p1,
+           nullif(a #>> '{participant2,participantID}', '') as p2,
+           case when nullif(a ->> 'startDate', '') is not null and nullif(a ->> 'startTime', '') is not null
+                then ((a ->> 'startDate') || ' ' || (a ->> 'startTime'))::timestamp at time zone v_tz end as t
+    from rows
+  ), stages as (
+    select stage, row_number() over (order by min(k), min(ord)) as round_ord from base group by stage
+  ), sess as (
+    select id, t, case when lag(t) over w is null or t - lag(t) over w > interval '3 hours' then 1 else 0 end as brk
+    from base where t is not null window w as (order by t, id)
+  ), sess2 as (
+    select id, t, sum(brk) over (order by t, id) as sid from sess
+  ), locks as (
+    select id, min(t) over (partition by sid) - interval '15 minutes' as lock_t from sess2
+  ), m as (
+    select b.*, s.round_ord, pdc_round_name(b.stage) as round, l.lock_t,
+           case when b.a ->> 'status' = 'Result' and b.p1 is not null and b.p2 is not null then
+             case b.a ->> 'winnerParticipantID' when b.p1 then 'A' when b.p2 then 'B' end end as winner
+    from base b join stages s using (stage) left join locks l using (id)
+  )
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'id', 'pdc:' || id, 'round', round, 'round_ord', round_ord,
+           'starts_at', to_char(t at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
+           'lock_at', to_char(lock_t at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
+           'a', 'pdc:' || p1, 'b', 'pdc:' || p2,
+           'best_of', (p_t #>> array['conf', 'best_of', round])::int,
+           'status', case when winner is not null then 'done' else 'open' end,
+           'winner', winner,
+           'score_a', case when winner is not null then (a ->> 'participant1Score')::int end,
+           'score_b', case when winner is not null then (a ->> 'participant2Score')::int end)
+         order by round_ord, t nulls last, id), '[]'::jsonb)
+  into v_matches from m;
+
+  with p as (
+    select r -> 'attributes' -> side as d
+    from jsonb_array_elements(coalesce(p_fx -> 'data', '[]'::jsonb)) r, unnest(array['participant1', 'participant2']) side
+  ), u as (
+    select distinct on (d ->> 'participantID') d from p where nullif(d ->> 'participantID', '') is not null
+  )
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'id', 'pdc:' || (d ->> 'participantID'),
+           'name', trim(coalesce(d ->> 'firstName', '') || ' ' || coalesce(d ->> 'lastName', '')),
+           'nickname', d ->> 'nickname', 'country', d ->> 'countryCode',
+           'ranking', coalesce((p_ranks ->> (d ->> 'participantID'))::int,
+                               (select ranking from darters x where x.id = 'pdc:' || (d ->> 'participantID'))))
+         order by d ->> 'participantID'), '[]'::jsonb)
+  into v_darters from u;
+
+  return jsonb_build_object('tournament', p_t, 'darters', v_darters, 'matches', v_matches);
+end $$;
+
 -- ---------------------------------------------------------------- jogosultságok
+revoke all on function sync_apply(json) from public, anon, authenticated;
+revoke all on function pdc_payload(jsonb, jsonb, jsonb) from public, anon, authenticated;
 revoke all on function auth_tipster(text, text) from public, anon, authenticated;
 revoke all on function auth_admin(text) from public, anon, authenticated;
 revoke all on function match_json(matches) from public, anon, authenticated;
