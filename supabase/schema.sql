@@ -72,6 +72,33 @@ create table if not exists picks (
   primary key (tipster_id, match_id)
 );
 
+-- Bónuszkérdések versenyenként (2026-12-03, a felhasználó döntése): egész számot kell tippelni, pl. „hány 180-as lesz összesen”.
+-- Zárás: lock_at, vagy ha üres, a verseny legelső meccsének zárása. Pontozás:
+--   closest_531  — a legközelebbi tipp 5, a második 3, a harmadik 1 pont (holtversenyben mindenki megkapja; rank()).
+--   exact3_near1 — pontos találat 3, eggyel mellé 1 pont.
+-- max_value + plus_top: a legfelső érték „vagy több" (pl. 4 = 4+); a tényleges eredmény is erre vágódik.
+create table if not exists questions (
+  id         text primary key,                       -- pl. 'vb-2026-27:180'
+  tournament text not null references tournaments (slug) on delete cascade,
+  ord        int  not null default 0,
+  label      text not null,
+  hint       text,
+  min_value  int  not null default 0,
+  max_value  int  not null,
+  plus_top   boolean not null default false,
+  scoring    text not null check (scoring in ('closest_531', 'exact3_near1')),
+  lock_at    timestamptz,
+  answer     int
+);
+
+create table if not exists answers (
+  tipster_id  bigint not null references tipsters (id) on delete cascade,
+  question_id text   not null references questions (id) on delete cascade,
+  value       int    not null,
+  updated_at  timestamptz not null default now(),
+  primary key (tipster_id, question_id)
+);
+
 -- Sikertelen PIN-próbálkozások (fékezés a 4 jegyű PIN találgatása ellen)
 create table if not exists login_fails (
   nick text not null,
@@ -85,6 +112,8 @@ alter table matches     enable row level security;
 alter table tipsters    enable row level security;
 alter table picks       enable row level security;
 alter table login_fails enable row level security;
+alter table questions   enable row level security;
+alter table answers     enable row level security;
 -- nincs policy → anon kulccsal közvetlenül semmi nem érhető el; minden a függvényeken át megy
 
 -- ---------------------------------------------------------------- segédfüggvények
@@ -155,19 +184,81 @@ language sql stable security definer set search_path = public as $$
   );
 $$;
 
--- Ranglista: p_tournament = null → minden verseny együtt (szezon)
+-- Bónuszkérdés zárása: a megadott lock_at, különben a verseny legelső meccsének zárása
+create or replace function question_lock(q questions) returns timestamptz
+language sql stable set search_path = public as $$
+  select coalesce(q.lock_at, (select min(coalesce(m.lock_at, m.starts_at)) from matches m where m.tournament = q.tournament));
+$$;
+
+create or replace function question_is_open(q questions) returns boolean
+language sql stable set search_path = public as $$
+  select q.answer is null and question_lock(q) is not null and now() < question_lock(q);
+$$;
+
+-- A bónuszválaszok pontjai (csak a kiértékelt kérdéseké)
+create or replace function answer_points()
+returns table (tipster_id bigint, question_id text, tournament text, points int)
+language sql stable security definer set search_path = public as $$
+  with d as (
+    select a.tipster_id, q.id as qid, q.tournament, q.scoring,
+           abs(least(a.value, q.max_value) - least(q.answer, q.max_value)) as dist
+    from answers a join questions q on q.id = a.question_id
+    where q.answer is not null
+  ), r as (
+    select d.*, rank() over (partition by d.qid order by d.dist) as rk from d
+  )
+  select r.tipster_id, r.qid, r.tournament,
+         (case r.scoring
+            when 'closest_531'  then case r.rk when 1 then 5 when 2 then 3 when 3 then 1 else 0 end
+            when 'exact3_near1' then case r.dist when 0 then 3 when 1 then 1 else 0 end
+            else 0 end)::int
+  from r;
+$$;
+
+-- Egy bónuszkérdés nyilvános JSON-ja (mások válasza a zárás után látszik)
+create or replace function question_json(q questions) returns json
+language sql stable security definer set search_path = public as $$
+  select json_build_object(
+    'id', q.id, 'label', q.label, 'hint', q.hint, 'min', q.min_value, 'max', q.max_value, 'plus_top', q.plus_top,
+    'scoring', q.scoring, 'lock_at', question_lock(q), 'open', question_is_open(q), 'answer', q.answer,
+    'count', (select count(*) from answers a where a.question_id = q.id),
+    'answers', case when question_is_open(q) then null else (
+      select coalesce(json_agg(json_build_object('nick', t.nick, 'value', a.value,
+                                                 'points', (select ap.points from answer_points() ap
+                                                            where ap.tipster_id = a.tipster_id and ap.question_id = q.id))
+                               order by abs(a.value - coalesce(q.answer, a.value)), a.value, lower(t.nick)), '[]'::json)
+      from answers a join tipsters t on t.id = a.tipster_id where a.question_id = q.id) end
+  );
+$$;
+
+-- Ranglista: p_tournament = null → minden verseny együtt (szezon). points = meccspont + bónusz.
 create or replace function leaderboard_json(p_tournament text) returns json
 language sql stable security definer set search_path = public as $$
   select coalesce(json_agg(r order by r.points desc, r.decided asc, lower(r.nick)), '[]'::json)
   from (
     select t.nick,
-           count(m.id) filter (where m.status = 'done' and m.winner = p.side)::int as points,
-           count(m.id) filter (where m.status = 'done' and m.winner in ('A', 'B'))::int as decided,
-           count(m.id)::int as picks
+           (coalesce(mp.pts, 0) + coalesce(bp.pts, 0))::int as points,
+           coalesce(mp.pts, 0)::int as match_points,
+           coalesce(bp.pts, 0)::int as bonus,
+           coalesce(mp.decided, 0)::int as decided,
+           coalesce(mp.picks, 0)::int as picks
     from tipsters t
-    join picks p on p.tipster_id = t.id
-    join matches m on m.id = p.match_id and (p_tournament is null or m.tournament = p_tournament)
-    group by t.id, t.nick
+    left join (
+      select p.tipster_id,
+             count(m.id) filter (where m.status = 'done' and m.winner = p.side) as pts,
+             count(m.id) filter (where m.status = 'done' and m.winner in ('A', 'B')) as decided,
+             count(m.id) as picks
+      from picks p join matches m on m.id = p.match_id and (p_tournament is null or m.tournament = p_tournament)
+      group by p.tipster_id
+    ) mp on mp.tipster_id = t.id
+    left join (
+      select ap.tipster_id, sum(ap.points) as pts from answer_points() ap
+      where p_tournament is null or ap.tournament = p_tournament
+      group by ap.tipster_id
+    ) bp on bp.tipster_id = t.id
+    where mp.tipster_id is not null
+       or exists (select 1 from answers a join questions q on q.id = a.question_id
+                  where a.tipster_id = t.id and (p_tournament is null or q.tournament = p_tournament))
   ) r;
 $$;
 
@@ -194,6 +285,8 @@ language sql stable security definer set search_path = public as $$
                    from tournaments t where t.slug = p_tournament),
     'matches', coalesce((select json_agg(match_json(m) order by m.starts_at nulls last, m.round_ord, m.id)
                          from matches m where m.tournament = p_tournament), '[]'::json),
+    'questions', coalesce((select json_agg(question_json(q) order by q.ord, q.id)
+                           from questions q where q.tournament = p_tournament), '[]'::json),
     'leaderboard', leaderboard_json(p_tournament),
     'last_sync', (select value from settings where key = 'last_sync')
   );
@@ -240,8 +333,38 @@ begin
   if a.err is not null then
     return json_build_object('error', a.err);
   end if;
-  return json_build_object('picks',
-    coalesce((select json_object_agg(match_id, side) from picks where tipster_id = a.id), '{}'::json));
+  return json_build_object(
+    'picks',   coalesce((select json_object_agg(match_id, side) from picks where tipster_id = a.id), '{}'::json),
+    'answers', coalesce((select json_object_agg(question_id, value) from answers where tipster_id = a.id), '{}'::json));
+end $$;
+
+-- Bónuszválasz mentése (p_value = null → törlés)
+create or replace function place_answer(p_nick text, p_pin text, p_question text, p_value int) returns json
+language plpgsql security definer set search_path = public, extensions as $$
+declare
+  a record;
+  q questions;
+begin
+  select * into a from auth_tipster(p_nick, p_pin);
+  if a.err is not null then
+    return json_build_object('error', a.err);
+  end if;
+  select * into q from questions where questions.id = p_question;
+  if q.id is null then
+    return json_build_object('error', 'Nincs ilyen kérdés.');
+  end if;
+  if not question_is_open(q) then
+    return json_build_object('error', 'Erre a kérdésre már nem lehet tippelni — lezárult.');
+  end if;
+  if p_value is null then
+    delete from answers where tipster_id = a.id and question_id = p_question;
+  elsif p_value < q.min_value or p_value > q.max_value then
+    return json_build_object('error', format('A tipp %s és %s között legyen.', q.min_value, q.max_value));
+  else
+    insert into answers (tipster_id, question_id, value) values (a.id, p_question, p_value)
+    on conflict (tipster_id, question_id) do update set value = excluded.value, updated_at = now();
+  end if;
+  return json_build_object('question', p_question, 'value', p_value);
 end $$;
 
 create or replace function place_pick(p_nick text, p_pin text, p_match text, p_side text) returns json
@@ -491,6 +614,58 @@ begin
     from tipsters), '[]'::json));
 end $$;
 
+-- A verseny két alap-bónuszkérdése (idempotens): összes 180-as, és hány 9 nyilas (0–4+)
+create or replace function admin_add_default_questions(p_pin text, p_tournament text) returns json
+language plpgsql security definer set search_path = public, extensions as $$
+declare
+  v_err text := auth_admin(p_pin);
+begin
+  if v_err is not null then
+    return json_build_object('error', v_err);
+  end if;
+  if not exists (select 1 from tournaments where slug = p_tournament) then
+    return json_build_object('error', 'Nincs ilyen verseny.');
+  end if;
+  insert into questions (id, tournament, ord, label, hint, min_value, max_value, plus_top, scoring) values
+    (p_tournament || ':180', p_tournament, 1, 'Hány 180-as lesz összesen a versenyen?',
+     'A legközelebbi tipp 5, a második 3, a harmadik 1 pont.', 0, 5000, false, 'closest_531'),
+    (p_tournament || ':9darter', p_tournament, 2, 'Hány 9 nyilas lesz a versenyen?',
+     'Pontos találat 3 pont, eggyel mellé 1 pont.', 0, 4, true, 'exact3_near1')
+  on conflict (id) do nothing;
+  return json_build_object('questions', (select count(*) from questions where tournament = p_tournament));
+end $$;
+
+-- Bónuszkérdés eredménye (p_answer = null → visszavonás)
+create or replace function admin_set_answer(p_pin text, p_question text, p_answer int) returns json
+language plpgsql security definer set search_path = public, extensions as $$
+declare
+  v_err text := auth_admin(p_pin);
+begin
+  if v_err is not null then
+    return json_build_object('error', v_err);
+  end if;
+  if p_answer is not null and p_answer < 0 then
+    return json_build_object('error', 'Az eredmény nem lehet negatív.');
+  end if;
+  update questions set answer = p_answer where id = p_question;
+  if not found then
+    return json_build_object('error', 'Nincs ilyen kérdés.');
+  end if;
+  return json_build_object('question', p_question, 'answer', p_answer);
+end $$;
+
+create or replace function admin_delete_question(p_pin text, p_question text) returns json
+language plpgsql security definer set search_path = public, extensions as $$
+declare
+  v_err text := auth_admin(p_pin);
+begin
+  if v_err is not null then
+    return json_build_object('error', v_err);
+  end if;
+  delete from questions where id = p_question;
+  return json_build_object('deleted', p_question);
+end $$;
+
 create or replace function admin_delete_tipster(p_pin text, p_nick text) returns json
 language plpgsql security definer set search_path = public, extensions as $$
 declare
@@ -524,6 +699,8 @@ revoke all on function auth_tipster(text, text) from public, anon, authenticated
 revoke all on function auth_admin(text) from public, anon, authenticated;
 revoke all on function match_json(matches) from public, anon, authenticated;
 revoke all on function leaderboard_json(text) from public, anon, authenticated;
+revoke all on function answer_points() from public, anon, authenticated;
+revoke all on function question_json(questions) from public, anon, authenticated;
 
 grant execute on function get_tournaments()                     to anon, authenticated;
 grant execute on function get_board(text)                       to anon, authenticated;
@@ -539,3 +716,7 @@ grant execute on function admin_sync(text, json)                to anon, authent
 grant execute on function admin_tipsters(text)                  to anon, authenticated;
 grant execute on function admin_delete_tipster(text, text)      to anon, authenticated;
 grant execute on function admin_reset_pin(text, text, text)     to anon, authenticated;
+grant execute on function place_answer(text, text, text, integer)          to anon, authenticated;
+grant execute on function admin_add_default_questions(text, text)          to anon, authenticated;
+grant execute on function admin_set_answer(text, text, integer)            to anon, authenticated;
+grant execute on function admin_delete_question(text, text)                to anon, authenticated;

@@ -31,8 +31,12 @@ function supabaseApi(cfg) {
     board: (slug) => rpc('get_board', { p_tournament: slug }),
     overall: () => rpc('get_overall'),
     join: (nick, pin) => rpc('join_game', { p_nick: nick, p_pin: pin }),
-    myPicks: (nick, pin) => rpc('my_picks', { p_nick: nick, p_pin: pin }).then((r) => r.picks || {}),
+    myPicks: (nick, pin) => rpc('my_picks', { p_nick: nick, p_pin: pin }).then((r) => ({ picks: r.picks || {}, answers: r.answers || {} })),
     pick: (nick, pin, match, side) => rpc('place_pick', { p_nick: nick, p_pin: pin, p_match: match, p_side: side }),
+    answer: (nick, pin, question, value) => rpc('place_answer', { p_nick: nick, p_pin: pin, p_question: question, p_value: value }),
+    adminAddQuestions: (pin, slug) => rpc('admin_add_default_questions', { p_pin: pin, p_tournament: slug }),
+    adminSetAnswer: (pin, question, value) => rpc('admin_set_answer', { p_pin: pin, p_question: question, p_answer: value }),
+    adminDeleteQuestion: (pin, question) => rpc('admin_delete_question', { p_pin: pin, p_question: question }),
     adminCheck: (pin) => rpc('admin_check', { p_pin: pin }),
     adminSetMatch: (pin, match, status, r = {}) => rpc('admin_set_match', {
       p_pin: pin, p_match: match, p_status: status, p_winner: r.winner || null,
@@ -61,7 +65,8 @@ function demoApi(cfg, nowParam) {
 
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { return null; } };
   const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* demóban nem baj */ } };
-  const state = () => load() || { tipsters: [], picks: {}, over: {} };   // over: meccsenkénti admin-felülírás
+  // over: meccsenkénti admin-felülírás; questions: versenyenkénti bónuszkérdések; answers: becenév → kérdés → tipp
+  const state = () => ({ questions: {}, answers: {}, ...(load() || { tipsters: [], picks: {}, over: {} }) });
 
   async function getList() {
     if (!list) {
@@ -100,21 +105,54 @@ function demoApi(cfg, nowParam) {
     }
     return out;
   }
-  function leaderboard(s, matches) {
+  // bónuszkérdés: zárás = a verseny első meccsének zárása (mint a supabase/schema.sql question_lock)
+  function qLock(q, tMatches) {
+    if (q.lock_at) return q.lock_at;
+    const ls = tMatches.map((m) => m.lock_at || m.starts_at).filter(Boolean).sort();
+    return ls[0] || null;
+  }
+  const qOpen = (q, tMatches) => q.answer == null && qLock(q, tMatches) && now() < Date.parse(qLock(q, tMatches));
+  // pontok egy kérdésre: { nickLower: pont } (mint az answer_points)
+  function qPoints(s, q) {
+    if (q.answer == null) return {};
+    const cap = (v) => Math.min(v, q.max);
+    const rows = Object.entries(s.answers).filter(([, a]) => a[q.id] != null).map(([k, a]) => ({ k, d: Math.abs(cap(a[q.id]) - cap(q.answer)) }));
+    const out = {};
+    rows.forEach((r) => {
+      const rk = 1 + rows.filter((x) => x.d < r.d).length;
+      out[r.k] = q.scoring === 'closest_531' ? ({ 1: 5, 2: 3, 3: 1 }[rk] || 0) : ({ 0: 3, 1: 1 }[r.d] || 0);
+    });
+    return out;
+  }
+  function leaderboard(s, matches, slugs) {
     const byId = Object.fromEntries(matches.map((m) => [m.id, merged(m, s)]));
+    const bonus = {};
+    const answered = new Set();
+    slugs.forEach((slug) => (s.questions[slug] || []).forEach((q) => {
+      Object.entries(qPoints(s, q)).forEach(([k, p]) => { bonus[k] = (bonus[k] || 0) + p; });
+      Object.entries(s.answers).forEach(([k, a]) => { if (a[q.id] != null) answered.add(k); });
+    }));
     return s.tipsters.map((t) => {
-      const my = s.picks[t.nick.toLowerCase()] || {};
-      let points = 0, decided = 0, picks = 0;
+      const k = t.nick.toLowerCase();
+      const my = s.picks[k] || {};
+      let mp = 0, decided = 0, picks = 0;
       Object.entries(my).forEach(([id, side]) => {
         const m = byId[id];
         if (!m) return;
         picks++;
         if (m.status === 'done' && (m.winner === 'A' || m.winner === 'B')) decided++;
-        if (m.status === 'done' && m.winner === side) points++;
+        if (m.status === 'done' && m.winner === side) mp++;
       });
-      return { nick: t.nick, points, decided, picks };
-    }).filter((r) => r.picks > 0)
+      const b = bonus[k] || 0;
+      return { nick: t.nick, points: mp + b, match_points: mp, bonus: b, decided, picks, _in: picks > 0 || answered.has(k) };
+    }).filter((r) => r._in).map(({ _in, ...r }) => r)
       .sort((a, b) => b.points - a.points || a.decided - b.decided || a.nick.localeCompare(b.nick, 'hu'));
+  }
+  async function findQ(id) {
+    const slug = id.split(':')[0];
+    const s = state();
+    const q = (s.questions[slug] || []).find((x) => x.id === id);
+    return { s, q, slug, tMatches: q ? (await getT(slug)).matches.map((m) => merged(m, s)) : [] };
   }
 
   return {
@@ -148,13 +186,68 @@ function demoApi(cfg, nowParam) {
           picks: done ? all.sort((x, y) => x.nick.localeCompare(y.nick, 'hu')) : null,
         };
       }).sort((x, y) => (x.starts_at || 'z').localeCompare(y.starts_at || 'z') || x.round_ord - y.round_ord);
-      return { now: new Date(now()).toISOString(), tournament: t, matches,
-               leaderboard: leaderboard(s, d.matches), last_sync: null };
+      const tMatches = d.matches.map((m) => merged(m, s));
+      const questions = (s.questions[slug] || []).map((q) => {
+        const open = !!qOpen(q, tMatches);
+        const pts = qPoints(s, q);
+        const all = s.tipsters.map((p) => ({ nick: p.nick, value: (s.answers[p.nick.toLowerCase()] || {})[q.id] })).filter((x) => x.value != null);
+        return { ...q, lock_at: qLock(q, tMatches), open, count: all.length,
+                 answers: open ? null : all.map((x) => ({ ...x, points: q.answer == null ? null : pts[x.nick.toLowerCase()] ?? 0 }))
+                   .sort((x, y) => Math.abs(x.value - (q.answer ?? x.value)) - Math.abs(y.value - (q.answer ?? y.value)) || x.value - y.value) };
+      });
+      return { now: new Date(now()).toISOString(), tournament: t, matches, questions,
+               leaderboard: leaderboard(s, d.matches, [slug]), last_sync: null };
     },
     overall: async () => {
       const s = state();
-      return { now: new Date(now()).toISOString(), tipsters: s.tipsters.length, leaderboard: leaderboard(s, await allMatches()) };
+      return { now: new Date(now()).toISOString(), tipsters: s.tipsters.length,
+               leaderboard: leaderboard(s, await allMatches(), (await getList()).map((t) => t.slug)) };
     },
+    answer: async (nick, pin, qid, value) => {
+      const { s, q, tMatches } = await findQ(qid);
+      return later(() => {
+        const p = auth(s, nick, pin);
+        if (!q) throw new Error('Nincs ilyen kérdés.');
+        if (!qOpen(q, tMatches)) throw new Error('Erre a kérdésre már nem lehet tippelni — lezárult.');
+        if (value != null && (value < q.min || value > q.max)) throw new Error(`A tipp ${q.min} és ${q.max} között legyen.`);
+        const k = p.nick.toLowerCase();
+        s.answers[k] = s.answers[k] || {};
+        if (value == null) delete s.answers[k][qid]; else s.answers[k][qid] = value;
+        save(s);
+        return { question: qid, value };
+      });
+    },
+    adminAddQuestions: (pin, slug) => later(() => {
+      admin(pin);
+      const s = state();
+      const have = s.questions[slug] || [];
+      const def = [
+        { id: `${slug}:180`, label: 'Hány 180-as lesz összesen a versenyen?', hint: 'A legközelebbi tipp 5, a második 3, a harmadik 1 pont.',
+          min: 0, max: 5000, plus_top: false, scoring: 'closest_531', answer: null },
+        { id: `${slug}:9darter`, label: 'Hány 9 nyilas lesz a versenyen?', hint: 'Pontos találat 3 pont, eggyel mellé 1 pont.',
+          min: 0, max: 4, plus_top: true, scoring: 'exact3_near1', answer: null },
+      ];
+      s.questions[slug] = have.concat(def.filter((q) => !have.find((h) => h.id === q.id)));
+      save(s);
+      return { questions: s.questions[slug].length };
+    }),
+    adminSetAnswer: (pin, qid, value) => later(() => {
+      admin(pin);
+      const s = state();
+      const q = (s.questions[qid.split(':')[0]] || []).find((x) => x.id === qid);
+      if (!q) throw new Error('Nincs ilyen kérdés.');
+      q.answer = value;
+      save(s);
+      return { question: qid, answer: value };
+    }),
+    adminDeleteQuestion: (pin, qid) => later(() => {
+      admin(pin);
+      const s = state();
+      const slug = qid.split(':')[0];
+      s.questions[slug] = (s.questions[slug] || []).filter((x) => x.id !== qid);
+      save(s);
+      return { deleted: qid };
+    }),
     join: (nick, pin) => later(() => {
       const s = state();
       const n = String(nick).trim();
@@ -166,7 +259,11 @@ function demoApi(cfg, nowParam) {
       if (p.pin !== pin) throw new Error('Ez a becenév már foglalt, és a PIN nem egyezik. Ha a tiéd, írd be a régi PIN-edet.');
       return { nick: p.nick, created };
     }),
-    myPicks: (nick, pin) => later(() => { const s = state(); const p = auth(s, nick, pin); return s.picks[p.nick.toLowerCase()] || {}; }),
+    myPicks: (nick, pin) => later(() => {
+      const s = state();
+      const p = auth(s, nick, pin);
+      return { picks: s.picks[p.nick.toLowerCase()] || {}, answers: s.answers[p.nick.toLowerCase()] || {} };
+    }),
     pick: async (nick, pin, matchId, side) => {
       const m0 = (await allMatches()).find((m) => m.id === matchId);
       return later(() => {
@@ -206,6 +303,7 @@ function demoApi(cfg, nowParam) {
       const s = state();
       s.tipsters = s.tipsters.filter((p) => p.nick.toLowerCase() !== nick.toLowerCase());
       delete s.picks[nick.toLowerCase()];
+      delete s.answers[nick.toLowerCase()];
       save(s);
       return { deleted: nick };
     }),

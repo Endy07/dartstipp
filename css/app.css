@@ -95,6 +95,25 @@ h2 { font-size: 1.3rem; }
 .link { background: none; border: 0; color: var(--chalk-dim); text-decoration: underline; cursor: pointer; padding: 0; }
 .match.closed .side { opacity: .85; }
 
+/* bónusztippek: krétával bekarikázott kérdés a tábla szélén */
+.question { background: var(--board-2); border: 1px dashed color-mix(in srgb, var(--brass) 55%, transparent); border-radius: .75rem;
+  padding: .7rem .8rem .6rem; margin-bottom: .6rem; }
+.question h3 { font: 700 1.2rem/1.15 var(--cond); margin: 0 0 .15rem; }
+.question p { margin: .35rem 0 0; }
+.question details summary { cursor: pointer; color: var(--chalk-dim); font-size: .85rem; margin-top: .4rem; }
+.question .hit { color: var(--brass); font-weight: 600; }
+.qbtns { display: grid; grid-template-columns: repeat(auto-fit, minmax(3rem, 1fr)); gap: .4rem; margin-top: .55rem; }
+.qbtns .qv { font: 700 1.5rem/1 var(--cond); padding: .55rem 0; border: 2px solid transparent; border-radius: .5rem;
+  background: var(--board-3); cursor: pointer; }
+.qbtns .qv.mine { border-color: var(--brass); background: color-mix(in srgb, var(--brass) 22%, var(--board-3)); color: var(--chalk); }
+.qform { margin-top: .55rem; }
+.qform input { flex: 1; min-width: 0; background: var(--board); border: 1px solid rgba(239, 235, 221, .3); border-radius: .5rem;
+  padding: .5rem .7rem; font: 700 1.4rem var(--cond); color: var(--chalk); }
+.qres strong { font: 700 1.4rem var(--cond); color: var(--brass); }
+.prose ul { padding-left: 1.2rem; }
+.prose li { margin: .35rem 0; }
+.sc.wide { width: 5.5rem; }
+
 .later { margin-top: 1.4rem; }
 .later ul { list-style: none; padding: 0; margin: .5rem 0; }
 .later li { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; border-bottom: 1px dashed rgba(239, 235, 221, .15); }
@@ -121,7 +140,7 @@ h2 { font-size: 1.3rem; }
 /* gombok, űrlap */
 .primary { background: var(--brass); color: #1a1a12; border: 0; border-radius: .5rem; padding: .6rem 1.1rem; font-weight: 600; cursor: pointer; }
 .ghost { background: none; border: 1px solid rgba(239, 235, 221, .3); border-radius: .5rem; padding: .45rem .8rem; cursor: pointer; }
-button:not(.primary):not(.ghost):not(.side):not(.who):not(.link):not([role=tab]) { background: var(--board-3); border: 0; border-radius: .5rem; padding: .45rem .8rem; cursor: pointer; }
+button:not(.primary):not(.ghost):not(.side):not(.who):not(.link):not(.qv):not([role=tab]) { background: var(--board-3); border: 0; border-radius: .5rem; padding: .45rem .8rem; cursor: pointer; }
 label { display: block; margin: .8rem 0; font-size: .9rem; color: var(--chalk-dim); }
 label input { display: block; width: 100%; margin-top: .25rem; background: var(--board); border: 1px solid rgba(239, 235, 221, .3); border-radius: .5rem; padding: .6rem .7rem; font-size: 1.1rem; color: var(--chalk); }
 .err { color: #ff9a9a; min-height: 1.2em; margin: .3rem 0; }

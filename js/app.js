@@ -15,6 +15,7 @@
   let current = localStorage.getItem(LS_T) || cfg.defaultTournament;
   let board = null;
   let picks = {};
+  let answers = {};   // bónuszkérdés-id → saját tipp
   let adminPin = sessionStorage.getItem('dartstipp-admin') || '';
   let lbScope = 'tournament';
   let timer = null;
@@ -62,7 +63,7 @@
 
   function confirmLogout() {
     if (confirm(`Kilépsz (${user.nick})? A tippjeid megmaradnak; ugyanazzal a becenévvel és PIN-nel visszajöhetsz.`)) {
-      user = null; picks = {}; localStorage.removeItem(LS_USER); render();
+      user = null; picks = {}; answers = {}; localStorage.removeItem(LS_USER); render();
     }
   }
 
@@ -86,7 +87,7 @@
         const r = await api.join(f.nick.value, f.pin.value);
         user = { nick: r.nick, pin: f.pin.value };
         localStorage.setItem(LS_USER, JSON.stringify(user));
-        picks = await api.myPicks(user.nick, user.pin);
+        ({ picks, answers } = await api.myPicks(user.nick, user.pin));
         d.close();
         toast(r.created ? `Üdv, ${r.nick}! Tippelhetsz.` : `Szia, ${r.nick}!`);
         render();
@@ -103,7 +104,7 @@
       current = live.slug;
     }
     await loadBoard();
-    if (user) { try { picks = await api.myPicks(user.nick, user.pin); } catch (e) { toast(e.message, true); } }
+    if (user) { try { ({ picks, answers } = await api.myPicks(user.nick, user.pin)); } catch (e) { toast(e.message, true); } }
   }
   async function loadBoard() { board = current ? await api.board(current) : null; }
 
@@ -143,6 +144,64 @@
       ${foot}
     </article>`;
   }
+  // ------------------------------------------------------------ bónuszkérdések (180-asok, 9 nyilasok)
+  const qVal = (q, v) => (v == null ? '–' : q.plus_top && v >= q.max ? `${q.max}+` : String(v));
+  const ptsWord = (p) => (p ? `+${p} pont` : '0 pont');
+  function questionCard(q, nowMs) {
+    const mine = answers[q.id];
+    const lock = q.lock_at ? `${fmtDay(q.lock_at)} ${fmtTime(q.lock_at)}` : '';
+    let body = '';
+    if (q.open) {
+      if (q.plus_top && q.max - q.min <= 10) {
+        const vals = [];
+        for (let v = q.min; v <= q.max; v++) vals.push(v);
+        body = `<div class="qbtns" role="group" aria-label="${esc(q.label)}">${vals.map((v) =>
+          `<button class="qv${mine === v ? ' mine' : ''}" data-q="${esc(q.id)}" data-qv="${v}" aria-pressed="${mine === v}">${esc(qVal(q, v))}</button>`).join('')}</div>`;
+      } else {
+        body = `<form class="qform row" data-qform="${esc(q.id)}">
+          <input name="v" type="number" inputmode="numeric" min="${q.min}" max="${q.max}" value="${mine ?? ''}" placeholder="pl. ${esc(String(Math.round((q.min + Math.min(q.max, 2000)) / 2)))}" aria-label="${esc(q.label)}" required>
+          <button class="primary">${mine != null ? 'Módosítás' : 'Mentés'}</button></form>`;
+      }
+      body += `<p class="muted small">${mine != null ? `A tipped: <strong>${esc(qVal(q, mine))}</strong> · ` : ''}${q.count} tipp · tippelhető ${esc(lock)}-ig
+        ${mine != null ? ` · <button class="link" data-qclear="${esc(q.id)}">Tipp törlése</button>` : ''}</p>`;
+    } else {
+      const me = user && (q.answers || []).find((a) => a.nick.toLowerCase() === user.nick.toLowerCase());
+      body = q.answer != null
+        ? `<p class="qres">Eredmény: <strong>${esc(qVal(q, q.answer))}</strong>${mine != null ? ` · a tipped ${esc(qVal(q, mine))} → <span class="${me && me.points ? 'hit' : ''}">${ptsWord(me && me.points)}</span>` : ''}</p>`
+        : `<p class="muted">Lezárva — az eredmény a verseny végén kerül be.${mine != null ? ` A tipped: <strong>${esc(qVal(q, mine))}</strong>` : ''}</p>`;
+      if ((q.answers || []).length) {
+        body += `<details><summary>Tippek (${q.answers.length})</summary><div class="who-list">${q.answers.map((a) =>
+          `<span class="${a.points ? 'hit' : ''}">${esc(a.nick)}: ${esc(qVal(q, a.value))}${a.points != null ? ` (${ptsWord(a.points)})` : ''}</span>`).join('')}</div></details>`;
+      }
+    }
+    return `<article class="question ${q.open ? 'open' : 'closed'}"><h3>${esc(q.label)}</h3>
+      ${q.hint ? `<p class="muted small">${esc(q.hint)}</p>` : ''}${body}</article>`;
+  }
+  function bonusSection(nowMs) {
+    const qs = board.questions || [];
+    if (!qs.length) return '';
+    const anyOpen = qs.some((q) => q.open);
+    return `<details class="day bonus" ${anyOpen || qs.some((q) => q.answer != null) ? 'open' : ''} id="bonus">
+      <summary><h2>Bónusztippek</h2><span class="muted">${anyOpen ? 'az első meccs előtt zár' : 'lezárva'}</span></summary>
+      ${qs.map((q) => questionCard(q, nowMs)).join('')}</details>`;
+  }
+  async function saveAnswer(id, value) {
+    if (!user) { openJoin(); return; }
+    const prev = answers[id];
+    if (value == null) delete answers[id]; else answers[id] = value;
+    renderMatches();
+    try {
+      await api.answer(user.nick, user.pin, id, value);
+      toast(value == null ? 'Bónusztipp törölve' : 'Bónusztipp mentve');
+      loadBoard().then(() => { if (currentView() === 'meccsek') renderMatches(); }).catch(() => {});
+    } catch (err) {
+      if (prev != null) answers[id] = prev; else delete answers[id];
+      toast(err.message, true);
+      await loadBoard();
+      renderMatches();
+    }
+  }
+
   function renderMatches() {
     if (!board || !board.tournament) {
       app.innerHTML = '<section class="empty"><h2>Még nincs feltöltött verseny</h2><p>A sorsolás megjelenése után itt lesznek a meccsek.</p></section>';
@@ -162,6 +221,7 @@
       ${user ? `<p class="muted">${mineOpen} / ${openN} nyitott meccsre tippeltél.</p>`
              : `<p><button class="primary" id="joinCta">Belépés és tippelés</button></p>`}
     </section>`;
+    html += bonusSection(nowMs);
 
     const days = {};
     ready.forEach((m) => { const k = m.starts_at ? dayKey(m.starts_at) : 'zz'; (days[k] = days[k] || []).push(m); });
@@ -193,7 +253,19 @@
     }
   }
 
+  app.addEventListener('submit', (e) => {
+    const f = e.target.closest('[data-qform]');
+    if (!f) return;
+    e.preventDefault();
+    const v = f.v.value.trim();
+    if (v === '' || !/^\d+$/.test(v)) { toast('Írj be egy egész számot.', true); return; }
+    saveAnswer(f.dataset.qform, +v);
+  });
   app.addEventListener('click', async (e) => {
+    const qb = e.target.closest('[data-qv]');
+    const qc = e.target.closest('[data-qclear]');
+    if (qb) { saveAnswer(qb.dataset.q, answers[qb.dataset.q] === +qb.dataset.qv ? null : +qb.dataset.qv); return; }
+    if (qc) { saveAnswer(qc.dataset.qclear, null); return; }
     const b = e.target.closest('[data-pick]');
     const c = e.target.closest('[data-clear]');
     if (!b && !c) return;
@@ -228,19 +300,22 @@
       title = board && board.tournament ? board.tournament.name : '';
     }
     let rank = 0, prevPts = null;
+    const hasBonus = rows.some((r) => r.bonus);
     const trs = rows.map((r, i) => {
       if (r.points !== prevPts) { rank = i + 1; prevPts = r.points; }
       const me = user && r.nick.toLowerCase() === user.nick.toLowerCase();
+      const mp = r.match_points ?? r.points;
       return `<tr class="${me ? 'me' : ''}"><td class="rk">${rank}.</td><td>${esc(r.nick)}</td>
-        <td class="num">${r.points}</td><td class="num muted">${r.decided ? Math.round((r.points / r.decided) * 100) + '%' : '–'}</td></tr>`;
+        <td class="num">${r.points}</td>${hasBonus ? `<td class="num muted">${r.bonus ? '+' + r.bonus : '–'}</td>` : ''}
+        <td class="num muted">${r.decided ? Math.round((mp / r.decided) * 100) + '%' : '–'}</td></tr>`;
     }).join('');
     app.innerHTML = `<section class="intro"><h1>Ranglista</h1>
       <div class="seg" role="tablist">
         <button role="tab" aria-selected="${lbScope === 'tournament'}" data-scope="tournament">Ez a verseny</button>
         <button role="tab" aria-selected="${lbScope === 'season'}" data-scope="season">Összesítve</button>
       </div><p class="muted">${esc(title)}</p></section>
-      ${rows.length ? `<table class="lb"><thead><tr><th></th><th>Becenév</th><th class="num">Pont</th><th class="num">Találat</th></tr></thead><tbody>${trs}</tbody></table>
-        <p class="muted small">Pontegyenlőségnél az áll elöl, akinek kevesebb eldőlt tippje volt.</p>`
+      ${rows.length ? `<table class="lb"><thead><tr><th></th><th>Becenév</th><th class="num">Pont</th>${hasBonus ? '<th class="num">Bónusz</th>' : ''}<th class="num">Találat</th></tr></thead><tbody>${trs}</tbody></table>
+        <p class="muted small">A pont a meccstippek és a bónusztippek összege. Pontegyenlőségnél az áll elöl, akinek kevesebb eldőlt meccstippje volt.</p>`
         : '<p class="empty">Még nincs eldőlt tipp. Az első lejátszott meccs után itt a sorrend.</p>'}`;
     app.querySelectorAll('[data-scope]').forEach((b) => { b.onclick = () => { lbScope = b.dataset.scope; renderBoardView(); }; });
   }
@@ -249,10 +324,16 @@
   function renderRules() {
     app.innerHTML = `<section class="prose">
       <h1>Hogyan működik</h1>
-      <p>Minden meccsnél válaszd ki, szerinted ki nyer. A tipp a meccs menetrend szerinti kezdéséig módosítható, utána lezárul.</p>
+      <p>Minden meccsnél válaszd ki, szerinted ki nyer. A tipp az ülés (a nap / este első meccse) kezdetéig módosítható,
+         utána az ülés minden meccse lezárul — a meccsidők csak becslések, egy gyors meccs után a következő hamarabb kezdődhet.</p>
       <p>Minden eltalált győztes <strong>1 pont</strong>. Ha egy meccs elmarad vagy valaki visszalép, azért senki nem kap pontot.
          Ha a párosítás a meccs előtt megváltozik, a tippek törlődnek — tippelj újra.</p>
       <p>Hogy ki kire tippelt, a meccs végén látszik. A ranglista versenyenként és összesítve is megvan.</p>
+      <h2>Bónusztippek</h2>
+      <p>Egyes versenyeken (pl. a világbajnokságon) az első meccs előtt két kérdésre is tippelhetsz:</p>
+      <ul><li><strong>Hány 180-as lesz összesen?</strong> A legközelebbi tipp 5, a második 3, a harmadik 1 pont. Holtversenyben mindenki megkapja.</li>
+          <li><strong>Hány 9 nyilas lesz?</strong> (0, 1, 2, 3 vagy 4+) Pontos találat 3 pont, eggyel mellé 1 pont.</li></ul>
+      <p>A bónuszpontok a verseny végén, a hivatalos összesítés alapján kerülnek a ranglistára. Mások bónusztippje az első meccs kezdetétől látszik.</p>
       <h2>Nincs pénz a játékban</h2>
       <p>A DartsTipp ingyenes pontverseny: nincs nevezési díj, nincs pénznyeremény, és nem fogadás.</p>
       <h2>Nem hivatalos</h2>
@@ -265,6 +346,22 @@
   }
 
   // ------------------------------------------------------------ admin
+  function adminQuestions() {
+    const qs = (board && board.questions) || [];
+    if (!board || !board.tournament) return '<p class="muted">Nincs verseny.</p>';
+    if (!qs.length) {
+      return `<p class="muted">Ehhez a versenyhez még nincs bónuszkérdés.</p>
+        <p><button id="qAdd">Felvétel: 180-asok összesen + 9 nyilasok száma</button></p>`;
+    }
+    return `<ul class="adm-list">${qs.map((q) => `<li class="adm adm-q" data-q="${esc(q.id)}">
+        <div><strong>${esc(q.label)}</strong>
+          <span class="muted small">${q.count} tipp · ${q.open ? 'nyitott, zár: ' + (q.lock_at ? fmtDay(q.lock_at) + ' ' + fmtTime(q.lock_at) : '?') : 'lezárva'}${q.answer != null ? ' · eredmény: ' + q.answer : ''}${q.plus_top ? ` · ${q.max} felett is ${q.max}+ számít` : ''}</span></div>
+        <div class="row wrap"><input class="sc wide" inputmode="numeric" value="${q.answer ?? ''}" aria-label="Eredmény: ${esc(q.label)}">
+          <button data-qa="save">Eredmény</button><button data-qa="undo" class="ghost">Visszavonás</button><button data-qa="del" class="ghost">Kérdés törlése</button></div>
+      </li>`).join('')}</ul>
+      <p class="muted small">Az eredményt a verseny végén írd be (a hivatalos összesítés szerint); a pontok azonnal a ranglistára kerülnek.</p>`;
+  }
+
   async function renderAdmin() {
     if (!adminPin) {
       app.innerHTML = `<section class="intro"><h1>Admin</h1>
@@ -300,6 +397,7 @@
       <h2>Eredményre vár</h2>${pending.length ? `<ul class="adm-list">${pending.map(row).join('')}</ul>` : '<p class="muted">Nincs.</p>'}
       <h2>Következő nyitott meccsek</h2><ul class="adm-list">${upcoming.map(row).join('')}</ul>
       <h2>Utoljára lejátszva</h2><ul class="adm-list">${finished.map(row).join('')}</ul>
+      <h2>Bónuszkérdések</h2>${adminQuestions()}
       <h2>Tippelők</h2><div id="tipsters" class="muted">Betöltés…</div>
       <p><button class="ghost" id="admOut">Kilépés az adminból</button></p>`;
     $('#admOut').onclick = () => { adminPin = ''; sessionStorage.removeItem('dartstipp-admin'); renderAdmin(); };
@@ -321,6 +419,21 @@
           await loadBoard();
           renderAdmin();
         } catch (err) { toast(err.message, true); }
+      };
+    });
+    const qAct = async (fn, msg) => { try { await fn(); toast(msg); await loadBoard(); renderAdmin(); } catch (err) { toast(err.message, true); } };
+    if ($('#qAdd')) $('#qAdd').onclick = () => qAct(() => api.adminAddQuestions(adminPin, t.slug), 'Bónuszkérdések felvéve');
+    app.querySelectorAll('.adm-q').forEach((li) => {
+      const id = li.dataset.q;
+      li.querySelector('[data-qa=save]').onclick = () => {
+        const v = li.querySelector('input').value.trim();
+        if (!/^\d+$/.test(v)) { toast('Írj be egy egész számot.', true); return; }
+        qAct(() => api.adminSetAnswer(adminPin, id, +v), 'Eredmény mentve — a pontok kiosztva');
+      };
+      li.querySelector('[data-qa=undo]').onclick = () => qAct(() => api.adminSetAnswer(adminPin, id, null), 'Eredmény visszavonva');
+      li.querySelector('[data-qa=del]').onclick = () => {
+        if (!confirm('A kérdés és minden rá adott tipp törlődik. Biztos?')) return;
+        qAct(() => api.adminDeleteQuestion(adminPin, id), 'Kérdés törölve');
       };
     });
     try {
@@ -362,6 +475,7 @@
     clearInterval(timer);
     timer = setInterval(async () => {
       if (document.hidden || currentView() === 'admin' || document.querySelector('dialog[open]')) return;
+      if (document.activeElement && document.activeElement.closest('[data-qform]')) return;   // épp gépel a bónusztippbe
       try { await loadBoard(); if (currentView() === 'meccsek') renderMatches(); } catch (e) { /* csendben újrapróbál */ }
     }, 30000);
   }

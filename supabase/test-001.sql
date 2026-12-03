@@ -98,7 +98,7 @@ begin
 
   -- a böngésző a táblákat közvetlenül nem érheti el: minden táblán RLS, policy nélkül
   if exists (select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
-             where n.nspname = 'public' and c.relname in ('settings', 'tournaments', 'darters', 'matches', 'tipsters', 'picks', 'login_fails')
+             where n.nspname = 'public' and c.relname in ('settings', 'tournaments', 'darters', 'matches', 'tipsters', 'picks', 'login_fails', 'questions', 'answers')
                and not c.relrowsecurity) then
     raise exception '19: van tábla RLS nélkül';
   end if;

@@ -16,6 +16,9 @@ Mobil-első statikus webapp (GitHub Pages) + Supabase (adatok, szabályok). A Uf
   korábban kezdődhet — ezért az ülés minden meccse az ülés első meccse előtt 15 perccel zár (a VB-n ez a hivatalos ülés-kezdés,
   pl. 19:00 GMT). Az admin bármikor zárhat / újranyithat.
 - Mások tippje csak a meccs végén látszik. Párosítás-változásnál a nyitott meccs tippjei törlődnek.
+- **Bónuszkérdések** (2026-12-03): versenyenként, az első ülés előtt zárnak; az adminban egy gombbal: „180-asok összesen” (legközelebbi 5/3/1 pont)
+  és „9 nyilasok száma” (0–4+, pontos 3, eggyel mellé 1). Az eredményt az admin írja be a verseny végén (a PDC-adatban nincs 180 / 9 nyilas).
+  A bónusz a fő ranglistába számít, külön oszlopban látszik. A meccsenkénti „lesz-e 9 nyilas” tipp: a felhasználó még átgondolja.
 - Hatókör: TV-s PDC-versenyek + European Tour (`data/versenyek.json`, adat — `active: false`-szal kivehető).
 
 ## Felépítés
@@ -52,7 +55,7 @@ győztes esetén ír; ha egyszerre több mint 2 tippelt, nyitott meccs párosít
 
 ## Tesztek
 - `php tests/test-import.php` — PDC-válasz → csomag (mentett válaszokon, hálózat nélkül), benne az ülés szerinti zárás.
-- `node tests/db/run.mjs .` — a séma és a `supabase/test-001.sql` valódi Postgresen (PGlite, szerver és port nélkül; egyszer `cd tests/db && npm install`).
+- `node tests/db/run.mjs .` — a séma, a `supabase/test-001.sql` (alap) és a `test-002.sql` (bónuszkérdések) valódi Postgresen (PGlite, szerver és port nélkül; egyszer `cd tests/db && npm install`).
 
 ## Élesben (2026-12-03)
 - **Játék:** https://endy07.github.io/dartstipp/ · repó: https://github.com/Endy07/dartstipp (publikus, Pages: `main`, `/`)
